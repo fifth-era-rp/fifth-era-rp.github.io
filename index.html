@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Fifth Era is a Skyrim roleplay server set seven years into a new era. Learn a trade, build a home, make friends, and mind the wolves after dark.">
+<title>Fifth Era: a Skyrim roleplay server</title>
+<!-- The launcher's emblem (launcher/window.xaml), drawn again in emblem.svg -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22night%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322385C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A0F1A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M50%2C3%20L97%2C50%20L50%2C97%20L3%2C50%20Z%22%20fill%3D%22url(%23night)%22%20stroke%3D%22%23D9B46A%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20fill%3D%22%23EEE9DB%22%20d%3D%22M21%2C66%20L41%2C37%20L49%2C48%20L61%2C29%20L79%2C66%20Z%22%2F%3E%3Cpath%20fill%3D%22%238E9BB0%22%20d%3D%22M61%2C29%20L79%2C66%20L57%2C66%20L65%2C51%20L56%2C43%20Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B46A%22%20d%3D%22M36%2C13%20L38.4%2C20.6%20L46%2C23%20L38.4%2C25.4%20L36%2C33%20L33.6%2C25.4%20L26%2C23%20L33.6%2C20.6%20Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* The launcher's colours (launcher/window.xaml): a night sky over snowy mountains, and gold.
+   Shared by the front page (page.html) and the mod list (mods.html, with mods.css on top). */
+:root {
+  --night: #06090f;
+  --deep: #0a0f1a;
+  --dusk: #22385c;
+  --card: rgba(11, 16, 27, 0.86);
+  --raised: #111a2a;
+  --edge: #2a3548;
+  --snow: #eee9db;
+  --ink: #cfc9ba;
+  --faded: #8e9bb0;
+  --gold: #d9b46a;
+  --gold-light: #ebcb86;
+  --gold-deep: #b38839;
+  --aurora: #3fd6a4;
+  --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --front: 20vh; --back: 30vh; /* how high the two mountain ranges stand */
+  --bar: 58px; /* the height of the bar at the top, for where a link lands */
+}
+* { box-sizing: border-box; }
+html { background: var(--night); scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 18px); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 16px 26vh;
+  color: var(--ink);
+  font: 17px/1.65 system-ui, "Segoe UI", sans-serif;
+  /* front range, back range with snow, stars, sky; the mountains stay at the bottom of the window */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23080c15' d='M0 300V230L120 170 210 215 320 150 430 220 540 180 660 235 760 160 870 225 980 175 1090 220 1200 165V300Z'/%3E%3C/svg%3E") bottom / 100% var(--front) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23162238' d='M0 300V200L80 150 150 185 250 90 330 160 420 70 500 150 590 110 690 190 790 60 880 150 960 100 1050 170 1130 120 1200 160V300Z'/%3E%3Cpath fill='%23dfe6f1' fill-opacity='.5' d='M250 90l-22 27 14-5 10 9 9-8 13 8zM420 70l-20 28 12-6 9 10 10-9 11 7zM790 60l-22 30 13-6 10 10 9-9 13 8z'/%3E%3C/svg%3E") bottom / 100% var(--back) no-repeat,
+    radial-gradient(1px 1px at 30px 40px, #fffa, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 130px 95px, #fff7, transparent) 0 0 / 240px 240px,
+    radial-gradient(1.5px 1.5px at 205px 25px, #fffc, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 80px 170px, #fff6, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 185px 205px, #fff8, transparent) 0 0 / 240px 240px,
+    linear-gradient(var(--night), var(--deep) 40%, var(--dusk)) 0 0 / 100% 100%;
+  background-attachment: fixed;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--snow); outline-offset: 2px; }
+a { color: var(--gold-light); }
+
+/* The northern lights: two soft bands that drift behind everything. Still for those who ask for no motion */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -20vh -10vw auto;
+  height: 70vh;
+  background: radial-gradient(60% 50% at 30% 40%, rgba(63, 214, 164, 0.16), transparent 70%), radial-gradient(50% 45% at 72% 30%, rgba(98, 130, 232, 0.16), transparent 70%);
+  filter: blur(30px);
+  animation: drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+body::after { inset: -10vh -10vw auto; background: radial-gradient(45% 40% at 55% 45%, rgba(170, 110, 220, 0.1), transparent 70%); animation-duration: 38s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translate3d(-6vw, 0, 0) skewX(-8deg); } to { transform: translate3d(6vw, 3vh, 0) skewX(8deg); } }
+
+/* The top of a page: the emblem, the name, a line under it */
+header { text-align: center; padding-top: 6vh; margin-bottom: 28px; }
+header svg { width: 108px; height: 108px; filter: drop-shadow(0 0 18px rgba(217, 180, 106, 0.35)); }
+h1 {
+  margin: 10px 0 0;
+  color: var(--snow);
+  font: 400 44px/1.15 var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+header p { margin: 4px 0 0; color: var(--gold); letter-spacing: 0.12em; font-size: 15px; }
+
+.card {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 38px 44px 30px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+/* a gold line along the top that fades at both ends */
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; border-radius: 10px 10px 0 0; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold-light) 50%, var(--gold) 82%, transparent); }
+
+label { display: block; margin-bottom: 6px; color: var(--faded); }
+#gate div { display: flex; gap: 10px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--night);
+  color: var(--snow);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  font: inherit;
+}
+input:focus { border-color: var(--gold); }
+button, .button {
+  padding: 10px 24px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  color: #1b1406;
+  border: 1px solid #f6e6b8;
+  border-radius: 3px;
+  box-shadow: 0 0 14px rgba(217, 180, 106, 0.3);
+  font: 600 17px system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { filter: brightness(1.1); }
+.button.quiet { background: none; color: var(--gold-light); border-color: var(--gold-deep); box-shadow: none; }
+.button.quiet:hover { background: rgba(217, 180, 106, 0.12); }
+#said { min-height: 1.6em; margin: 10px 0 0; color: var(--faded); }
+
+p { margin: 0 0 18px; }
+h2 {
+  margin: 38px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--gold);
+  font: 400 23px/1.3 var(--serif);
+  letter-spacing: 0.04em;
+}
+h2::before { content: "\25C6"; margin-right: 10px; font-size: 14px; vertical-align: 3px; }
+.button { display: block; width: fit-content; margin: 12px 0 6px; }
+
+/* a numbered step: the number in a gold diamond, as the launcher marks its steps */
+.step { position: relative; padding-left: 50px; }
+.step::before {
+  content: attr(data-number);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  color: #1b1406;
+  font: 600 15px/34px var(--serif);
+  text-align: center;
+}
+
+ul { margin: 0 0 18px; padding: 0; list-style: none; }
+li { position: relative; margin-bottom: 8px; padding-left: 24px; }
+li::before { content: "\25C7"; position: absolute; left: 0; color: var(--gold); }
+kbd {
+  display: inline-block;
+  padding: 0 7px;
+  background: var(--raised);
+  border: 1px solid var(--edge);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  color: var(--snow);
+  font: 600 14px/1.6 system-ui, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+
+/* ---- The front page ---- */
+
+/* The bar that stays at the top: the name, the parts of the page, the way in. The part being read is gold */
+#bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  min-height: var(--bar);
+  margin: 0 -16px;
+  padding: 8px max(16px, calc(50vw - 560px));
+  background: rgba(6, 9, 15, 0.88);
+  border-bottom: 1px solid var(--edge);
+  backdrop-filter: blur(10px);
+}
+#bar .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--snow); font: 400 18px var(--serif); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+#bar .brand::before { content: ""; width: 16px; height: 16px; background: linear-gradient(var(--gold-light), var(--gold-deep)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+#bar .parts { display: flex; gap: 4px 18px; font-size: 16px; overflow-x: auto; scrollbar-width: none; }
+#bar .parts::-webkit-scrollbar { display: none; }
+#bar .parts a { padding: 6px 0; color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+#bar .parts a:hover { color: var(--gold-light); }
+#bar .parts a.here { color: var(--gold-light); border-color: var(--gold); }
+#bar .button { margin: 0; padding: 6px 18px; font-size: 16px; white-space: nowrap; }
+
+/* The first screen */
+header.hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(92vh - var(--bar)); padding: 4vh 0 2vh; margin-bottom: 0; }
+header.hero svg { width: 132px; height: 132px; animation: glow 5s ease-in-out infinite alternate; }
+@keyframes glow { from { filter: drop-shadow(0 0 12px rgba(217, 180, 106, 0.25)); } to { filter: drop-shadow(0 0 30px rgba(217, 180, 106, 0.55)); } }
+header.hero h1 { font-size: clamp(38px, 8vw, 84px); letter-spacing: 0.24em; margin-right: -0.24em; }
+header.hero .lead { max-width: 620px; margin: 22px auto 26px; color: var(--snow); font-size: clamp(18px, 2.4vw, 22px); line-height: 1.5; letter-spacing: 0; }
+header.hero .year { margin-top: 10px; font: italic 400 18px var(--serif); letter-spacing: 0.06em; }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ways .button { margin: 0; }
+/* the numbers under it */
+.numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 44px; margin: 44px 0 0; padding: 0; }
+.numbers div { text-align: center; }
+.numbers dt { color: var(--gold-light); font: 400 40px/1.1 var(--serif); }
+.numbers dd { margin: 2px 0 0; color: var(--faded); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.down { margin-top: 5vh; color: var(--faded); font-size: 26px; text-decoration: none; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+.card + .card { margin-top: 34px; }
+.card strong { color: var(--snow); font-weight: 600; }
+.card > h2 { display: flex; align-items: center; gap: 14px; margin-top: 0; font-size: 30px; }
+.card > h2::before { content: none; }
+.card > .kicker { margin: 0 0 6px; color: var(--gold-deep); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+h2 svg { flex: none; width: 44px; height: 44px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; }
+h3 { margin: 28px 0 12px; color: var(--snow); font: 400 20px/1.3 var(--serif); }
+h4 { margin: 0 0 6px; color: var(--gold-light); font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 0 0 26px; }
+.grid.four { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* each thing in a grid is a small raised tile that lifts under the pointer */
+.grid > div { padding: 18px 20px; background: rgba(17, 26, 42, 0.6); border: 1px solid var(--edge); border-radius: 8px; transition: transform 0.2s, border-color 0.2s, background 0.2s; }
+.grid > div:hover { transform: translateY(-3px); border-color: var(--gold-deep); background: rgba(17, 26, 42, 0.95); }
+.grid h3 { margin: 0 0 6px; }
+.grid p, .grid ul { margin: 0; }
+.grid.four li { margin-bottom: 2px; }
+#gate { max-width: 460px; }
+#content:focus { outline: none; }
+
+/* The story: years down a gold line */
+.years { position: relative; margin: 26px 0 30px; padding: 0 0 0 34px; }
+.years::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--gold), var(--edge)); }
+.years li { margin-bottom: 22px; padding-left: 0; }
+.years li::before { content: ""; left: -33px; top: 5px; width: 18px; height: 18px; background: var(--deep); border: 2px solid var(--gold); transform: rotate(45deg); }
+.years li.now::before { background: var(--gold); box-shadow: 0 0 16px var(--gold); }
+.years b { display: block; color: var(--gold-light); font: 400 22px/1.2 var(--serif); letter-spacing: 0.08em; }
+.years span { display: block; }
+blockquote { margin: 0 0 26px; padding: 14px 24px; border-left: 3px solid var(--gold); background: rgba(217, 180, 106, 0.06); color: var(--snow); font: italic 19px/1.6 var(--serif); }
+blockquote p { margin: 0 0 4px; }
+blockquote footer { margin-top: 8px; color: var(--faded); font: 14px system-ui, "Segoe UI", sans-serif; }
+details.more { margin: 8px 0 0; border: 1px solid var(--edge); border-radius: 8px; background: rgba(17, 26, 42, 0.5); }
+details.more summary { padding: 14px 20px; color: var(--gold-light); font: 400 19px var(--serif); cursor: pointer; }
+details.more summary:hover { background: var(--raised); }
+details.more > div { padding: 6px 24px 10px; max-width: 760px; }
+details.more p { font: 18px/1.75 var(--serif); }
+.closing { margin: 26px 0 4px; color: var(--snow); font: italic 21px/1.5 var(--serif); text-align: center; }
+
+/* The nine holds, each with what the others want from it */
+.holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 0 0 12px; }
+.holds div { padding: 14px 16px; border: 1px solid var(--edge); border-left: 3px solid var(--gold); border-radius: 6px; background: rgba(17, 26, 42, 0.6); }
+.holds dt { color: var(--gold-light); font: 400 19px var(--serif); }
+.holds dd { margin: 2px 0 0; font-size: 15px; }
+
+/* Everything in one list: pick a kind, or type a word */
+#find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+#find input { flex: 1 1 220px; }
+#kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+#kinds button { padding: 5px 12px; background: none; color: var(--ink); border: 1px solid var(--edge); border-radius: 20px; box-shadow: none; font-size: 14px; font-weight: 400; }
+#kinds button:hover { border-color: var(--gold-deep); }
+#kinds button[aria-pressed="true"] { background: rgba(217, 180, 106, 0.14); border-color: var(--gold); color: var(--gold-light); }
+#all { columns: 2 320px; column-gap: 34px; margin: 0; }
+#all li { break-inside: avoid; margin-bottom: 10px; font-size: 16px; }
+#all li b { color: var(--snow); font-weight: 600; }
+#all li i { display: block; color: var(--gold-deep); font-style: normal; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+#found { color: var(--faded); margin: 0 0 12px; }
+
+footer.end { max-width: 1000px; margin: 40px auto 0; color: var(--faded); font-size: 15px; text-align: center; }
+footer.end a { margin: 0 10px; }
+
+/* With the page's code running, each card rises into place as it is reached. Without it they are simply there */
+.js .card.wait { opacity: 0; transform: translateY(22px); }
+.js .card { transition: opacity 0.7s ease, transform 0.7s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before, body::after, header.hero svg, .down { animation: none; }
+  .js .card.wait { opacity: 1; transform: none; }
+}
+@media (max-width: 1100px) {
+  #bar { flex-wrap: wrap; padding: 8px 16px; }
+  #bar .parts { order: 3; width: 100%; }
+  :root { --bar: 100px; }
+}
+@media (max-width: 520px) {
+  .card { padding: 26px 20px 20px; }
+  h1 { font-size: 32px; }
+  .numbers { gap: 12px 28px; }
+  .numbers dt { font-size: 30px; }
+  #bar .brand { font-size: 15px; }
+  :root { --front: 9vh; --back: 14vh; } /* lower, so the peaks stay under the numbers */
+}
+
+</style>
+</head>
+<body>
+<!-- The bar's links are the page's parts: page.js marks the one being read -->
+<nav id="bar" aria-label="Site">
+  <a class="brand" href="#top">Fifth Era</a>
+  <div class="parts">
+    <a href="#story">The story</a>
+    <a href="#world">The server</a>
+    <a href="#path">Your path</a>
+    <a href="#danger">Danger</a>
+    <a href="#daily">Daily life</a>
+    <a href="#together">Together</a>
+    <a href="#blood">Other blood</a>
+    <a href="#everything">Everything</a>
+    <a href="mods.html">Mods</a>
+  </div>
+  <a class="button" href="#join">How to join</a>
+</nav>
+<header class="hero" id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22385C"/><stop offset="1" stop-color="#0A0F1A"/></linearGradient></defs><path d="M50,3 L97,50 L50,97 L3,50 Z" fill="url(#night)" stroke="#D9B46A" stroke-width="5"/><path fill="#EEE9DB" d="M21,66 L41,37 L49,48 L61,29 L79,66 Z"/><path fill="#8E9BB0" d="M61,29 L79,66 L57,66 L65,51 L56,43 Z"/><path fill="#D9B46A" d="M36,13 L38.4,20.6 L46,23 L38.4,25.4 L36,33 L33.6,25.4 L26,23 L33.6,20.6 Z"/></svg>
+  <h1>Fifth Era</h1>
+  <p>A Skyrim roleplay server</p>
+  <p class="year">The seventh year of the Fifth Era. The war is over. Nobody wears the crown.</p>
+  <p class="lead">Skyrim, shared with other people. Learn a trade, build a home, make friends, and mind the wolves after dark.</p>
+  <div class="ways">
+    <a class="button" href="#join">How to join</a>
+    <a class="button quiet" href="#story">Read the story</a>
+  </div>
+  <dl class="numbers">
+    <div><dt>9</dt><dd>holds</dd></div>
+    <div><dt>5</dt><dd>lands</dd></div>
+    <div><dt>20</dt><dd>playable races</dd></div>
+    <div><dt>24</dt><dd>skill trees</dd></div>
+    <div><dt>544</dt><dd>mods</dd></div>
+    <div><dt>0</dt><dd>townsfolk</dd></div>
+  </dl>
+  <a class="down" href="#story" aria-label="Down to the story">&#9671;</a>
+</header>
+<!-- Everything said here is something the server does: when a feature changes or goes (infra/gamemode), change its words too -->
+<main>
+  <!-- The lore is the owner's own (2026-12-26): the short version as the years, the long one behind "Read the full chronicle" -->
+  <section class="card" id="story">
+    <p class="kicker">The story so far</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M15 15h14a4 4 0 0 1 4 4v14H19a4 4 0 0 1-4-4zM20 21h8M20 26h8"/></svg>A new era for Skyrim</h2>
+    <p>The dragons are gone, the Emperor is dead, and the civil war has been fought to its end. Skyrim stands on its own,
+      held together by nine Jarls, two treaties and a great deal of mead. This is where your character walks in.</p>
+    <ul class="years">
+      <li><b>4E 201</b><span>Ulfric Stormcloak kills High King Torygg, and civil war breaks out. The World-Eater wakes. The
+        Dragonborn holds a peace council, wins an armistice, defeats Alduin, and takes a boat to Solstheim. Nobody has
+        seen them since.</span></li>
+      <li><b>5E 1</b><span>With the dragons gone, a Fifth Era is declared. The Emperor is murdered by the Dark Brotherhood.
+        The armistice ends, and the Stormcloaks take Whiterun and Falkreath.</span></li>
+      <li><b>5E 2 to 4</b><span>The war slows to a grind, fought for every inch of land. Markarth falls to the
+        Stormcloaks.</span></li>
+      <li><b>5E 5</b><span>The Stormcloaks take Solitude. Ulfric shouts General Tullius down, and dies moments later on
+        Legate Rikke's sword. The Jarls meet at the moot and cannot agree on a High King. They sign treaties with the
+        Empire and the Aldmeri Dominion instead.</span></li>
+      <li class="now"><b>5E 7, today</b><span>Two years of peace. Skyrim is independent, kingless and rebuilding.</span></li>
+    </ul>
+    <blockquote>
+      <p>&ldquo;The Septims haven't ruled the Empire for an era.&rdquo;</p>
+      <p>&ldquo;A new era must bring a new Skyrim.&rdquo;</p>
+      <p>&ldquo;Will this era also be remembered for a declining Empire?&rdquo;</p>
+      <footer>Heard in every tavern of eastern Skyrim, 5E 1</footer>
+    </blockquote>
+    <h3>The peace, as it was signed</h3>
+    <div class="grid">
+      <div><h4>The forts</h4><p>Every fort goes back to its hold, to use as the hold sees fit.</p></div>
+      <div><h4>The Stormcloaks</h4><p>A standing militia that defends Skyrim and her people. They may ask the Jarls for
+        holdings and supplies.</p></div>
+      <div><h4>The Empire</h4><p>An ally against the Dominion. Until there is a High King, the Legion may ask the Jarls for
+        holdings too, and in return keeps the peace beside the Stormcloaks.</p></div>
+      <div><h4>The Dominion</h4><p>Back in its embassy, without the Thalmor. Its diplomats travel freely, obey each hold's
+        laws, and may make no hostile move against Skyrim.</p></div>
+    </div>
+    <details class="more">
+      <summary>Read the full chronicle</summary>
+      <div>
+        <p>The political tension in Skyrim broke out into all-out war in 4E 201 when Ulfric Stormcloak killed High King
+          Torygg. The province had been split in two, and just months later, on the 15th of Last Seed, Ulfric was
+          captured. Two days later, he was sentenced to execution in Helgen.</p>
+        <p>Then the world eater awoke.</p>
+        <p>Ulfric escaped and the civil war continued. Meanwhile, the Dragonborn of legend rose up to battle Alduin, and
+          send him back to his slumber. The war was at a deadlock, with small skirmishes breaking out across Skyrim, but
+          each side was too cautious to make the first big move. In the Dragonborn's quest to defeat the world eater, he
+          organized a peace council to put in place an armistice until the dragon threat had been dealt with. Both sides
+          agreed and laid down their weapons until the Dragonborn announced their success.</p>
+        <p>By the end of the year 201, in the month of Evening Star, the Dragonborn fulfilled their duty and Alduin
+          disappeared from the world's stage. As far as most people could tell, the remaining dragons vanished too. An
+          occasional dragon sighting or attack would spread through rumors. However, without Alduin it seemed they were
+          disorganized, competing for power with each other, or hiding away to await Alduin's return.</p>
+        <p>As for the Dragonborn, he would take a boat to Solstheim, his whereabouts are still unknown.</p>
+        <p>As people saw the dragon threat fade, whispers of a new era would begin. Various political entities around
+          Tamriel began recognizing the beginning of the Fifth Era.</p>
+        <p>Tullius would request the armistice be extended 3 months, desiring to allow his reinforcements in Cyrodiil
+          time to clear the way into Skyrim from the avalanches that ravaged the Pale Pass. Ulfric would accept, seeing
+          an opportunity to rebuild his troops and use the talk of a new era to stir up further anti-Empire sentiment.</p>
+        <p>Shortly after coming to this agreement, the Emperor would be assassinated by the Dark Brotherhood. Work
+          clearing the Pale Pass would be slowed, as much of the legion would find themselves called elsewhere quelling
+          unrest and reinforcing their borders.</p>
+        <p>Meanwhile, Ulfric would deliver speeches and send his soldiers to taverns and public places to stir up
+          discussion. You couldn't walk into a tavern in Eastern Skyrim without hearing: &ldquo;The Septims haven't ruled
+          the empire for an era.&rdquo; &ldquo;A new era must bring a new Skyrim.&rdquo; &ldquo;Will this era also be
+          remembered for a declining Empire?&rdquo;</p>
+        <p>As the armistice drew to a close, Pale Pass had only cleared enough for small scouting parties carrying little
+          supplies. Tullius requested an extension, however Ulfric refused. Anti-Empire sentiment was at an all time
+          high, news of the Emperor's death had become common knowledge in Skyrim, and he saw the Legion struggling.</p>
+        <p>On the 1st of Rain's Hand, 5E 1, civil war would return to Skyrim. The Legion may have been weakened, but
+          their forces were well trained, progress would still be slow. The Stormcloaks would take Whiterun and Falkreath
+          by the end of the year, but the Legion finally cleared the way through Pale Pass.</p>
+        <p>The war slowed down. Civil unrest in the Empire continued, but they had greater access through Pale Pass. The
+          Stormcloaks had the advantages of Whiterun and Falkreath at their disposal, but would spend many resources
+          guarding Pale Pass as well. Markarth and Solitude are both in extremely defensible positions, and both holds
+          would receive support from High Rock. The war was long, grueling, and both sides fought for every inch of
+          land&hellip;</p>
+        <p>In the end, the Stormcloaks would win out.</p>
+        <p>On the 23rd of First Seed, 5E 5, Ulfric and his men would seize Solitude and the Thalmor Embassy. Tullius and
+          Ulfric would fight, and Ulfric would win, shouting down the Imperial with his Thu'um.</p>
+        <p>Before stepping out to announce his victory, he would take a moment to close his eyes, gather his thoughts,
+          and relish his victory. Legate Rikke, wounded from the battle, looked upon him and saw a man who did not love
+          Skyrim, but loved himself. She knew at this moment she could not return Skyrim to Imperial control, but she
+          could save her people from him. She quickly and decisively put her sword in his gut before succumbing to her
+          own wounds.</p>
+        <p>So it was a pyrrhic victory. Many Stormcloaks felt directionless without their namesake to lead them, and they
+          were tired of fighting, so they returned home. The newly appointed Jarls of Skyrim would not allow themselves
+          to fall under Imperial control again, so the Empire withdrew their forces.</p>
+        <p>The Jarls would convene at the moot and find themselves unable to agree upon a High King, so the discussion
+          would be tabled until the realm stabilized. They, along with the remaining remnant of Stormcloak leadership
+          would send two treatises out to the Empire, and the Aldmeri Dominion to secure their new political
+          relationship.</p>
+        <p>All forts would be returned to their holds, to use how they see fit.</p>
+        <p>The Stormcloaks would function as a standing militia. Defending Skyrim and her people. They are able to
+          petition the Jarls for holdings and supplies to help support this endeavor.</p>
+        <p>Skyrim would enter a coalition with the Empire against the Aldmeri Dominion. Additionally, until a High King
+          is decided, the Empire would be allowed to petition the Jarls of Skyrim for holdings and supplies to maintain
+          them. In return, the Legion must assist in peacekeeping efforts in unison with the Stormcloaks.</p>
+        <p>The Aldmeri Dominion would be allowed to return to their embassy, with no Thalmor presence. The diplomats
+          stationed there are free to travel throughout Skyrim, however must abide by hold laws. In return the Aldmeri
+          Dominion must not make any hostile action toward Skyrim.</p>
+        <p>It's been 2 years since the war ended. We step ever onward into the 7th year of the 5th era.</p>
+      </div>
+    </details>
+    <p class="closing">Skyrim continues to recover, her people ever mighty, ever resilient, ever inebriated.</p>
+  </section>
+
+  <section class="card" id="world">
+    <p class="kicker">The server</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M12 30l8-12 4 6 4-6 8 12z"/></svg>What Fifth Era is</h2>
+    <p>Fifth Era is a world to live in, not a story to finish. You make a character, pick one of Skyrim's nine holds to
+      start in, and decide who that person becomes. There is no chosen one here and no main quest. The stories are the
+      ones players make together.</p>
+    <p>There are no townsfolk, guards or shopkeepers run by the game. <strong>Every person you meet is a player.</strong>
+      If somebody sells you bread, somebody baked it.</p>
+    <p>We are after three things: real choice in what you do, enough danger that the choice matters, and quiet days in
+      between that are worth logging in for.</p>
+  </section>
+
+  <section class="card" id="path">
+    <p class="kicker">Skills and perks</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M24 10v28M24 14h8l4 3.5-4 3.5h-8M24 24h-8l-4 3.5 4 3.5h8"/></svg>Choose your own path</h2>
+    <p>There are no classes to pick. You get better at what you do. Every skill has its own tree of perks, and the
+      points for a tree come from using that skill.</p>
+    <div class="grid four">
+      <div><h3>Gather</h3><ul><li>Farming</li><li>Herbalism</li><li>Fishing</li><li>Hunting</li><li>Mining</li><li>Woodcutting</li></ul></div>
+      <div><h3>Make</h3><ul><li>Cooking</li><li>Tailoring</li><li>Smithing</li><li>Alchemy</li><li>Enchanting</li><li>Performance</li></ul></div>
+      <div><h3>Fight</h3><ul><li>One-handed</li><li>Two-handed</li><li>Archery</li><li>Block</li><li>Light Armor</li><li>Heavy Armor</li><li>Sneak</li></ul></div>
+      <div><h3>Cast</h3><ul><li>Destruction</li><li>Restoration</li><li>Conjuration</li><li>Alteration</li><li>Illusion</li></ul></div>
+    </div>
+    <ul>
+      <li><strong>A head start, your way.</strong> New characters have a few points to spend on any perk, so you can lean
+        towards a trade or a weapon from the first day.</li>
+      <li><strong>Swear an Oath.</strong> Each skill has one. It costs more than other perks, and that skill then rises
+        twice as fast.</li>
+      <li><strong>No need to grind.</strong> A skill rises only so often, and a few rises you did not use are saved up.
+        Mastering a skill you are sworn to takes about two months, however many hours you play.</li>
+      <li><strong>A clear head.</strong> You learn a few levels, then your head is full. Sleep in a bed, fed and not
+        thirsty, and it clears. A day holds eight levels in all.</li>
+      <li><strong>Sixty points, and no more.</strong> Nobody can hold every perk. Spread them thin and be handy at
+        everything, or put them into two or three trees and be a master of those.</li>
+      <li><strong>Change your mind on foot.</strong> A hold's notice board will send you on a pilgrimage to the shrines of
+        the Nine Divines, one in every hold. Come back and you may lay down every perk and spend the points anew.</li>
+      <li><strong>Better things take better hands.</strong> Finer ore, rarer herbs, stronger armor and higher spells each ask
+        for a perk. A spell is learned by sitting down and studying its book.</li>
+      <li><strong>A body of your own.</strong> Three more trees, Vitality, Endurance and Willpower, add health, stamina and
+        magicka, and make hunger, thirst and tiredness come slower.</li>
+    </ul>
+    <h3>Three people you could be</h3>
+    <div class="grid">
+      <div><h4>The smith</h4><p>You dig iron, then silver, then ebony. You work it at the forge, and fighters come to you because
+        they cannot make it themselves.</p></div>
+      <div><h4>The farmer who cooks</h4><p>You plant what suits the season, keep it watered, and turn it into meals. Good food
+        fills people up and keeps hunger away for longer.</p></div>
+      <div><h4>The hunter</h4><p>You track deer and elk, skin them, and tan the hides. A tailor will want the leather. So will the
+        wolves, who are after the same deer.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="danger">
+    <p class="kicker">Danger</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M28 13a11 11 0 1 0 7 17 9 9 0 0 1-7-17z"/></svg>A world with teeth</h2>
+    <p>Skyrim is not safe, and that is what makes a warm room feel like one.</p>
+    <div class="grid">
+      <div><h3>Night</h3><p>Nights are dark. More wolves are out, in larger packs, and wolves and bears are stronger until dawn.
+        Carry a torch: wave it and they back off for a moment.</p></div>
+      <div><h3>Wild animals</h3><p>Wolf packs follow the roads. Wolves, bears and sabre cats hunt deer, elk and goats, and the herds
+        run. Come near a hunter and it growls. Come nearer and it attacks.</p></div>
+      <div><h3>Cold and hunger</h3><p>You need food, water and rest. Snow, wind, height and nightfall all make it colder, and wet
+        clothes make it worse. A fire warms you and dries you.</p></div>
+      <div><h3>Sickness</h3><p>Bites, dirty water, spoiled food and bitter cold can make you ill, and you can pass it on before you know
+        you have it. Boil your water.</p></div>
+      <div><h3>Dungeons</h3><p>Each dungeon has its own difficulty, and it does not change to suit you. Every hold has an easy one near
+        its capital, and one that is very hard.</p></div>
+      <div><h3>Going down</h3><p>Creatures can knock you down, and so can other players. Someone may help you up in time. If not, you
+        wake in a hold's town.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="daily">
+    <p class="kicker">Daily life</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M12 25l12-11 12 11M16 22v12h16V22M22 34v-7h4v7"/></svg>A slice of life</h2>
+    <p>You never have to draw a sword. Plenty of good evenings here have no fight in them.</p>
+    <div class="grid">
+      <div><h3>A home</h3><p>Put your lock on a door and cut keys for the people you trust. Or build a house in the open land, wall by
+        wall, and fill it with furniture you made.</p></div>
+      <div><h3>The kitchen and the water</h3><p>Cook at a pot or an oven. Fish with a rod and bait. A great cook's best dishes also feed
+        the people sitting around them.</p></div>
+      <div><h3>The inn</h3><p>Skyrim's inns are yours to fill. Warm up by the fire, share a meal, play a lute, or fill a pipe and
+        listen.</p></div>
+      <div><h3>Letters</h3><p>Write with paper, ink and a quill. Seal it if it is private. Send it from a mailbox, and another player may
+        be the one who carries it.</p></div>
+      <div><h3>Horses and pets</h3><p>Buy a horse, dress it in new gear, and hitch a cart: an open one with four seats, or one with a cargo chest. Or take
+        home a cat, name it, and let it follow you.</p></div>
+      <div><h3>Small marks</h3><p>Leave a memory: a small light on the spot where something happened, with your words in it for whoever
+        passes by.</p></div>
+    </div>
+    <h3 id="holds">Every hold has something the others want</h3>
+    <p>Trade is between players. Offer goods face to face, or set up a market stand that sells while you are out. Where you
+      gather matters:</p>
+    <dl class="holds">
+      <div><dt>Eastmarch</dt><dd>Ebony</dd></div>
+      <div><dt>Falkreath</dt><dd>Aspen wood, more meat and pelts</dd></div>
+      <div><dt>Haafingar</dt><dd>The rarest fish</dd></div>
+      <div><dt>Hjaalmarch</dt><dd>The rarest herbs</dd></div>
+      <div><dt>The Pale</dt><dd>Quicksilver</dd></div>
+      <div><dt>The Reach</dt><dd>Juniper wood</dd></div>
+      <div><dt>The Rift</dt><dd>The finest crops</dd></div>
+      <div><dt>Whiterun</dt><dd>More of all the basics</dd></div>
+      <div><dt>Winterhold</dt><dd>Moonstone and malachite</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" id="together">
+    <p class="kicker">Together</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><circle cx="19" cy="19" r="3.5"/><circle cx="30" cy="20" r="3"/><path d="M12 33c0-5 3-7 7-7s7 2 7 7zM29 27c4-.5 7 1.5 7 6h-6"/></svg>Living with others</h2>
+    <p>A roleplay server is its people. Speak as your character, and let others get to know them.</p>
+    <div class="grid">
+      <div><h3>Strangers first</h3><p>You do not see a name over anyone's head until they introduce themselves. Until then they are a
+        stranger, and so are you.</p></div>
+      <div><h3>Voices nearby</h3><p>Talk out loud and the people around you hear it. Whisper, speak or shout to choose how far it carries.
+        Text chat works the same way.</p></div>
+      <div><h3>Body language</h3><p>A wheel of emotes lets you wave, bow, laugh, warm your hands, sit down or strike up a tune, and everyone
+        near you sees it.</p></div>
+      <div><h3>Notice boards</h3><p>Pin up a note, or a job with a reward. Take a bounty on a dungeon, gather goods for a town, carry a
+        crate to the next hold, or deliver the mail.</p></div>
+      <div><h3>A party</h3><p>Travel together for an evening. Nobody in a party can hurt another, and you see how the others are faring at the edge
+        of your screen.</p></div>
+      <div><h3>A guild</h3><p>Found one for 1,000 septims and it lasts. Name the roles yourself, say what each may do, and share the guild's doors and
+        chests.</p></div>
+      <div><h3>Maps you draw</h3><p>The map starts empty. Make one of paper and ink, mark the places you find, and sell it to somebody who has not been there.</p></div>
+      <div><h3>Treasure hunts</h3><p>A riddle leads to a chest, and the chest holds the next riddle. The notes are real things: you can
+        sell one, or lose it.</p></div>
+      <div><h3>Arenas</h3><p>Duels, beasts, timed fights and waves, alone or with up to three friends. Entry is free, nothing is
+        lost, and the crowd can bet.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="blood">
+    <p class="kicker">Other blood</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M24 12c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/></svg>Under the skin</h2>
+    <p>Some people here are vampires or werewolves. Nobody starts as one, nobody is made one against their will, and you will
+      not always know who is.</p>
+    <div class="grid">
+      <div><h3>Vampires</h3><p>Thrall, Fledgling, Vampire, Lord. Each step takes nights on which you fed. A fledgling burns in
+        the sun without a hood. Only a Lord can take the winged form.</p></div>
+      <div><h3>Werewolves</h3><p>Marked, Whelp, Werewolf, Alpha. A whelp changes at the weekly full moon whether they want to
+        or not. An alpha leads a pack, and can be challenged for it.</p></div>
+      <div><h3>Eight bloodlines</h3><p>Whoever turns you hands on their line: Volkihar, the Cyrodiil Order, Quarra or Aundae;
+        the Companions, Frostmoon, Glenmoril or the Bears of Solstheim. Each has its own gifts and its own weakness.</p></div>
+      <div><h3>Being found out</h3><p>Eyes, pale skin, sunlight and silver give you away, most easily early on. A skilled healer can
+        test for it, and a master healer can cure it. What people do about it is up to them.</p></div>
+    </div>
+    <p>From the first bite to Lord or Alpha takes about two months.</p>
+  </section>
+
+  <section class="card" id="everything">
+    <p class="kicker">Everything</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M15 17h18M15 24h18M15 31h18"/></svg>All of it, in one list</h2>
+    <p>Everything that is built into the server. Pick a kind, or type a word.</p>
+    <div id="find">
+      <input id="word" type="search" placeholder="Search: horse, bounty, soup..." aria-label="Search the list">
+      <div id="kinds" role="group" aria-label="Kinds"></div>
+    </div>
+    <p id="found" role="status"></p>
+    <!-- One line each: <li><i>kind</i><b>what</b> one sentence</li>. page.js makes the kinds' buttons from the <i>s -->
+    <ul id="all">
+      <li><i>Characters</i><b>Five characters.</b> Up to five characters on one account, each with its own name, skills and belongings.</li>
+      <li><i>Characters</i><b>Twenty races.</b> Skyrim's ten, and ten more: an elder, two kinds of riekling and seven more kinds of Khajiit.</li>
+      <li><i>Characters</i><b>A face of your own.</b> Sculpt the face, set the height, and choose from hundreds of hairs and about 700 paints. Others see what you made.</li>
+      <li><i>Characters</i><b>A humble start.</b> Miner's clothes, no spells, and one of nine holds to begin in.</li>
+      <li><i>Characters</i><b>A profile.</b> Age, occupation, looks and a short story, for others to read.</li>
+      <li><i>Characters</i><b>A new look later.</b> A vanity changes face, hair and body for a price. Race and name stay.</li>
+      <li><i>Skills</i><b>24 skill trees.</b> Each skill rises only by doing it. No trainers, no skill books.</li>
+      <li><i>Skills</i><b>Oaths.</b> Swear yourself to a skill: its perks open, and it rises twice as fast.</li>
+      <li><i>Skills</i><b>A cap of 60 perk points.</b> Jack of all trades or master of a few: nobody is both.</li>
+      <li><i>Skills</i><b>Two months to master.</b> A skill rises only so often, slower the higher it is. Playing all night gains nothing.</li>
+      <li><i>Skills</i><b>Focus.</b> Your head holds four new levels, eight in a day. Sleep in a bed, fed and not thirsty, clears it.</li>
+      <li><i>Skills</i><b>The pilgrimage.</b> Pray at the nine shrines, one in every hold, and lay down every perk to choose again.</li>
+      <li><i>Skills</i><b>A thief's tree.</b> Sneak hides your name, makes a hooded head a stranger, lets you listen from afar and knock someone out from behind.</li>
+      <li><i>Skills</i><b>Six tiers of gear.</b> Iron, steel, elven, glass, ebony, Daedric. A perk to wear each and a perk to make each.</li>
+      <li><i>Skills</i><b>Body trees.</b> Vitality, Endurance and Willpower: more health, stamina and magicka, and slower hunger, thirst and tiredness.</li>
+      <li><i>Fighting</i><b>Fights that take skill.</b> Lock on, dodge with a roll, and parry in the first moment of a block.</li>
+      <li><i>Fighting</i><b>Going down.</b> A fallen player can be helped up by another in five seconds, or wakes in the nearest hold.</li>
+      <li><i>Fighting</i><b>Dungeons that do not bend.</b> Every dungeon has a fixed difficulty. Each hold has an easy one near its capital and one of the hardest.</li>
+      <li><i>Fighting</i><b>Bosses.</b> 51 reworked bosses with their own music, and a named giant beast roaming near each hold.</li>
+      <li><i>Fighting</i><b>Living wildlife.</b> Wolf packs on the roads, predators hunting herds, herds that flee together. They growl before they attack.</li>
+      <li><i>Fighting</i><b>Dark nights.</b> More wolves, larger packs, stronger bears, eyes that glow. A waved torch drives them back.</li>
+      <li><i>Fighting</i><b>Loot that returns.</b> A dungeon's loot fits its difficulty and fills again a day after it was taken.</li>
+      <li><i>Fighting</i><b>Cuffs.</b> Bind another player's hands: they cannot fight, cast or run.</li>
+      <li><i>Fighting</i><b>No townsfolk.</b> No guards, bandits or shopkeepers. Creatures and monsters, and people.</li>
+      <li><i>Survival</i><b>Hunger, thirst and rest.</b> Left empty, a need weakens you and at last brings you down.</li>
+      <li><i>Survival</i><b>Food.</b> Four tiers of dishes. Better food fills more, for longer. Food spoils, and overeating hurts.</li>
+      <li><i>Survival</i><b>Water.</b> Wells, fountains and innkeepers give clean water. River water wants boiling. Make a water skin and fill it.</li>
+      <li><i>Survival</i><b>Cold and wet.</b> Region, height, night, wind and weather all count. Clothes and fire help; icy water does not.</li>
+      <li><i>Survival</i><b>Ten illnesses.</b> They pass from person to person, by touch and by shared food, before anyone looks ill.</li>
+      <li><i>Survival</i><b>Weather and seasons.</b> The same sky for everyone, changing through the day and following the real month.</li>
+      <li><i>Gathering</i><b>Woodcutting.</b> Firewood, pine, aspen and juniper. The hold decides the wood.</li>
+      <li><i>Gathering</i><b>Mining.</b> A vein gives three ores, then rests an hour. Sometimes a gem.</li>
+      <li><i>Gathering</i><b>Herbalism.</b> Wild plants and mushrooms in four tiers of rarity.</li>
+      <li><i>Gathering</i><b>Farming.</b> About 90 kinds of crop in planters and garden plots. They want water, and they follow the seasons.</li>
+      <li><i>Gathering</i><b>Hunting.</b> Take what a kill gives, or carry the carcass off and skin it.</li>
+      <li><i>Gathering</i><b>Fishing.</b> A rod, bait, and four tiers of catch.</li>
+      <li><i>Gathering</i><b>Milk.</b> Cows can be milked.</li>
+      <li><i>Crafting</i><b>Cooking.</b> Four tiers of dishes. A master's feast also feeds the people around the table.</li>
+      <li><i>Crafting</i><b>Smithing and tailoring.</b> Smiths work metal. Tailors work cloth, fur and leather.</li>
+      <li><i>Crafting</i><b>Alchemy and enchanting.</b> Potions, poisons, and soul gems filled from what you fell.</li>
+      <li><i>Crafting</i><b>Everything can be made.</b> Thousands of recipes: every weapon, armor and piece of clothing on the server.</li>
+      <li><i>Crafting</i><b>Small things.</b> Paper, ink, quills, maps, compasses, lutes, flutes, drums, pipes and lanterns.</li>
+      <li><i>Homes</i><b>Locks and keys.</b> Put your lock on a door or a chest, and cut named keys for those you trust.</li>
+      <li><i>Homes</i><b>Houses to claim.</b> Skyrim's houses stand furnished, with the three manors and more besides.</li>
+      <li><i>Homes</i><b>Build your own.</b> Wall by wall, around a hub that burns firewood. Up to 300 pieces, with friends as builders.</li>
+      <li><i>Homes</i><b>Raids.</b> Walls and doors can be broken down, with time and noise.</li>
+      <li><i>Homes</i><b>Furniture.</b> Make it at a workbench, carry it, place it, and nail it down.</li>
+      <li><i>Homes</i><b>Stations and a mailbox.</b> Put crafting stations and your own mailbox in your base.</li>
+      <li><i>Trade</i><b>Face to face.</b> Both sides lock their offer, then a short countdown. No shopkeeper in between.</li>
+      <li><i>Trade</i><b>A market stand.</b> A stand, barrel or chest that sells up to 50 offers while you are away.</li>
+      <li><i>Trade</i><b>Hold goods.</b> Ebony, quicksilver, moonstone, the finest crops, the rarest herbs and fish each come from one hold.</li>
+      <li><i>Trade</i><b>Town jobs.</b> Hunts, gathering, goods for another hold, rush deliveries and craft orders, paid in septims.</li>
+      <li><i>Trade</i><b>Dungeon bounties.</b> From easy to deadly, alone or as a contract for a whole party.</li>
+      <li><i>Trade</i><b>Town projects.</b> Works a whole hold builds together, load by load.</li>
+      <li><i>Trade</i><b>A fishing contest.</b> Every day, with prizes for the three best catches.</li>
+      <li><i>Trade</i><b>Wishing wells.</b> Throw coins in, and they are shared among everyone else in the world.</li>
+      <li><i>Travel</i><b>No fast travel.</b> The road is part of the story.</li>
+      <li><i>Travel</i><b>Maps you draw.</b> The map starts empty. Make one, mark what you find, carry a compass, and sell your maps.</li>
+      <li><i>Travel</i><b>Horses.</b> Buy one, call it at any stable, and dress it in saddles and armor.</li>
+      <li><i>Travel</i><b>Carts.</b> An open cart with four seats, or one with a cargo chest.</li>
+      <li><i>Travel</i><b>Carriages.</b> Travel carts run between the nine holds.</li>
+      <li><i>Travel</i><b>Other lands.</b> Sign posts lead on to Solstheim, Bruma, Northpoint and Olenveld.</li>
+      <li><i>Travel</i><b>Follow.</b> Let your character walk after a friend while you talk.</li>
+      <li><i>Together</i><b>Strangers.</b> Nobody has a name until they give it. You can keep a nickname of your own for anyone.</li>
+      <li><i>Together</i><b>Voice.</b> Whisper, speak or shout. People hear you by how near they stand.</li>
+      <li><i>Together</i><b>Chat.</b> Text carries as far as voice does, with words for actions and dice.</li>
+      <li><i>Together</i><b>103 emotes.</b> A wheel with eight favourites, sitting poses, and props you hold.</li>
+      <li><i>Together</i><b>Parties.</b> No friendly fire, and each other's health at the edge of the screen.</li>
+      <li><i>Together</i><b>Guilds.</b> 1,000 septims to found. Your own ranks, shared doors and chests.</li>
+      <li><i>Together</i><b>Letters and parcels.</b> Signed or sealed. A broken seal shows. Mail arrives in half an hour, or sooner by a player courier.</li>
+      <li><i>Together</i><b>Notice boards.</b> Pin a notice, or a job with its reward held by the board.</li>
+      <li><i>Together</i><b>Bounties on players.</b> On anyone whose name you know. They learn the sum, never who paid.</li>
+      <li><i>Together</i><b>Treasure hunts.</b> Riddles from chest to chest. The notes can be sold, or stolen.</li>
+      <li><i>Together</i><b>Arenas.</b> Six arenas and Shalidor's Maze: duels, beasts, waves and bosses for one to four.</li>
+      <li><i>Together</i><b>Music.</b> Play lute, flute or drum. A bard's songs strengthen everyone in earshot.</li>
+      <li><i>Together</i><b>Memories.</b> A small light with your words in it, left where something happened.</li>
+      <li><i>Together</i><b>Cats.</b> Choose a coat, give a name, and tell it to follow, stay or explore.</li>
+      <li><i>Together</i><b>Pipes.</b> Fill a pipe and sit by the fire.</li>
+      <li><i>Other blood</i><b>Four tiers.</b> Thrall to Lord, Marked to Alpha, by nights on which you fed.</li>
+      <li><i>Other blood</i><b>Always your choice.</b> A bite, a turning and a cure each need the player's own yes.</li>
+      <li><i>Other blood</i><b>Eight bloodlines.</b> Handed down by whoever turned you, each with gifts and a weakness.</li>
+      <li><i>Other blood</i><b>Signs.</b> Eyes, pale skin, sunlight, silver and the weekly full moon.</li>
+      <li><i>Other blood</i><b>Packs and covens.</b> Three or more make one. An alpha can be challenged to a duel.</li>
+      <li><i>Other blood</i><b>The cure.</b> A master of Restoration can cure vampirism and lycanthropy.</li>
+      <li><i>Magic</i><b>Study.</b> No spell comes free. Sit with a tome: a quarter of an hour for a simple spell, hours for a master's.</li>
+      <li><i>Magic</i><b>Schools.</b> Each school's perks open its stronger spells. Scrolls are for anyone.</li>
+      <li><i>Magic</i><b>Hundreds of spells.</b> Skyrim's, and several large spell collections on top.</li>
+      <li><i>Magic</i><b>On each other.</b> Harm, healing, blessings and summoned creatures all work between players.</li>
+      <li><i>Magic</i><b>Telekinesis.</b> Lift what lies on the ground and throw it. Others see it fly, and feel it land.</li>
+      <li><i>The world</i><b>Five lands.</b> Skyrim, Solstheim, Bruma, Northpoint and the island of Olenveld.</li>
+      <li><i>The world</i><b>Rebuilt towns.</b> Every city and many villages are larger and richer than you remember. Helgen stands again.</li>
+      <li><i>The world</i><b>Real time.</b> The clock is the real one, and the seasons follow the real month.</li>
+      <li><i>The world</i><b>Graphics to fit your machine.</b> Three editions of the mod collection and six levels of detail.</li>
+      <li><i>The world</i><b>Working gates.</b> Gates, drawbridges and secret doors open for everyone at once.</li>
+      <li><i>The world</i><b>Help at hand.</b> Report a player from their profile, or write to the staff from the chat.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="join">
+    <p class="kicker">Come in</p>
+    <h2><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><circle cx="18" cy="24" r="4.5"/><path d="M22.5 24H36M31 24v5M35 24v4"/></svg>How to join</h2>
+    <p>You need Skyrim Special Edition on Steam, a Discord account that is in our Discord server, a free Nexus Mods account,
+      and plenty of free disk space. Our launcher shows each step and helps you install the <a href="mods.html">mods</a>.</p>
+    <p>The download and the step-by-step guide are behind the password you were given.</p>
+    <form id="gate" onsubmit="openPage(event)">
+      <label for="password">Password</label>
+      <div>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button>Enter</button>
+      </div>
+      <p id="said" role="status"></p>
+    </form>
+    <div id="content" tabindex="-1" hidden></div>
+  </section>
+</main>
+<footer class="end">
+  <a href="#top">Back to the top</a> <a href="mods.html">Every mod on the server</a> <a href="#join">How to join</a>
+  <p>Fifth Era stands on the work of hundreds of mod authors. Each one is named on the <a href="mods.html">mods page</a>.</p>
+</footer>
+<!-- client_setup.txt with the launcher's address in it, locked with the password (infra/setup-page/build.js) -->
+<script type="application/json" id="locked">{"iterations":600000,"salt":"2vG2yxLSO0QD7rEe7AglbA==","iv":"jMtw4D0+Kh3ipRG4","data":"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"}</script>
+<script>
+// The setup page's code. Nothing here touches the page until openPage is called, so build.js can load
+// the same functions to lock the text and to check that the lock opens.
+
+// The key that locks and opens the text, made from the password. Guessing is slow on purpose: every
+// guess costs "iterations" rounds of work.
+async function keyFor(password, salt, iterations, use) {
+  const typed = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  const how = { name: "PBKDF2", hash: "SHA-256", salt, iterations };
+  return crypto.subtle.deriveKey(how, typed, { name: "AES-GCM", length: 256 }, false, [use]);
+}
+
+// locked: { iterations, salt, iv, data } as build.js wrote it. Fails when the password is wrong.
+async function unlock(locked, password) {
+  const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  const key = await keyFor(password, bytes(locked.salt), locked.iterations, "decrypt");
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(locked.iv) }, key, bytes(locked.data)));
+}
+
+// client_setup.txt as a page. Empty lines separate its parts; a part that starts with "# " is a heading, one that starts with "1. " becomes a
+// numbered step, one whose lines start with "- " a list; a line "[Words] address" becomes a button with those words that opens the
+// address, and a `key` in backticks is drawn as a key.
+function render(text) {
+  const safe = (s) => s.replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";").replace(/`([^`]+)`/g, "<kbd>$1</kbd>");
+  const parts = text.replace(/\r/g, "").trim().split(/\n\s*\n/);
+  return parts.map((part) => {
+    const lines = part.split("\n").map((line) => line.trim());
+    if (lines[0].startsWith("# ")) return "<h2>" + safe(lines.join(" ").slice(2)) + "</h2>";
+    if (lines[0].startsWith("- ")) {
+      // a line without "- " carries on the item above it
+      const items = [];
+      for (const line of lines) line.startsWith("- ") ? items.push(line.slice(2)) : (items[items.length - 1] += " " + line);
+      return "<ul>" + items.map((item) => "<li>" + safe(item) + "</li>").join("") + "</ul>";
+    }
+    const step = /^(\d+)\.\s+/.exec(lines[0]);
+    if (step) lines[0] = lines[0].slice(step[0].length);
+    const words = lines.map((line) => {
+      const button = /^\[(.+)\]\s+(\S+)$/.exec(line);
+      if (!button) return safe(line);
+      // A download leaves the page as it is; any other address opens beside it, so the page stays open
+      const beside = /\.zip$/.test(button[2]) ? "" : ' target="_blank" rel="noopener"';
+      return '<a class="button" href="' + safe(button[2]) + '"' + beside + ">" + safe(button[1]) + "</a>";
+    });
+    return (step ? '<p class="step" data-number="' + step[1] + '">' : "<p>") + words.join(" ") + "</p>";
+  }).join("\n");
+}
+
+async function openPage(event) {
+  event.preventDefault();
+  const at = (id) => document.getElementById(id);
+  at("said").textContent = "Opening...";
+  try {
+    at("content").innerHTML = render(await unlock(JSON.parse(at("locked").textContent), at("password").value));
+  } catch (e) {
+    at("said").textContent = "That is not the password.";
+    return;
+  }
+  at("gate").hidden = true;
+  at("content").hidden = false;
+  at("content").focus(); // the password box had it, and is gone
+}
+
+// The front page's own life: none of it is needed to read the page, and build.js loads this file without a page.
+if (typeof document !== "undefined" && document.getElementById("bar")) {
+  document.documentElement.classList.add("js");
+  const all = (what) => [...document.querySelectorAll(what)];
+
+  // Cards rise into place as they are reached, and the bar marks the part being read
+  const links = all("#bar .parts a[href^='#']");
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) entry.target.classList.remove("wait");
+  }, { rootMargin: "0px 0px -10% 0px" });
+  const reading = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const link of links) {
+        const here = link.classList.toggle("here", link.hash === "#" + entry.target.id);
+        // On a phone the bar scrolls sideways: keep the marked link in sight
+        if (here) link.parentNode.scrollLeft = link.offsetLeft - link.parentNode.offsetLeft - (link.parentNode.clientWidth - link.offsetWidth) / 2;
+      }
+    }
+  }, { rootMargin: "-45% 0px -50% 0px" }); // the part crossing the middle of the window
+  for (const card of all("main .card")) {
+    if (card.getBoundingClientRect().top > innerHeight) card.classList.add("wait");
+    seen.observe(card);
+    reading.observe(card);
+  }
+
+  // "All of it, in one list": a button for each kind, and a box to type in. Both narrow the list
+  const lines = all("#all li");
+  const kindOf = (line) => line.querySelector("i").textContent;
+  let kind = "";
+  const show = () => {
+    const word = document.getElementById("word").value.trim().toLowerCase();
+    let shown = 0;
+    for (const line of lines) {
+      line.hidden = !((!kind || kindOf(line) === kind) && (!word || line.textContent.toLowerCase().includes(word)));
+      if (!line.hidden) shown++;
+    }
+    document.getElementById("found").textContent = shown === lines.length ? lines.length + " things" : shown + " of " + lines.length;
+    for (const button of all("#kinds button")) button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
+  };
+  for (const name of ["", ...new Set(lines.map(kindOf))]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.kind = name;
+    button.textContent = name || "All";
+    button.onclick = () => { kind = name; show(); };
+    document.getElementById("kinds").append(button);
+  }
+  document.getElementById("word").oninput = show;
+  show();
+}
+
+</script>
+</body>
+</html>
