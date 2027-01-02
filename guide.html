@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fifth Era: the player's guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22night%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322385C%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A0F1A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M50%2C3%20L97%2C50%20L50%2C97%20L3%2C50%20Z%22%20fill%3D%22url(%23night)%22%20stroke%3D%22%23D9B46A%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20fill%3D%22%23EEE9DB%22%20d%3D%22M21%2C66%20L41%2C37%20L49%2C48%20L61%2C29%20L79%2C66%20Z%22%2F%3E%3Cpath%20fill%3D%22%238E9BB0%22%20d%3D%22M61%2C29%20L79%2C66%20L57%2C66%20L65%2C51%20L56%2C43%20Z%22%2F%3E%3Cpath%20fill%3D%22%23D9B46A%22%20d%3D%22M36%2C13%20L38.4%2C20.6%20L46%2C23%20L38.4%2C25.4%20L36%2C33%20L33.6%2C25.4%20L26%2C23%20L33.6%2C20.6%20Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* The launcher's colours (launcher/window.xaml): a night sky over snowy mountains, and gold.
+   Shared by the front page (page.html) and the mod list (mods.html, with mods.css on top). */
+:root {
+  --night: #06090f;
+  --deep: #0a0f1a;
+  --dusk: #22385c;
+  --card: rgba(11, 16, 27, 0.86);
+  --raised: #111a2a;
+  --edge: #2a3548;
+  --snow: #eee9db;
+  --ink: #cfc9ba;
+  --faded: #8e9bb0;
+  --gold: #d9b46a;
+  --gold-light: #ebcb86;
+  --gold-deep: #b38839;
+  --aurora: #3fd6a4;
+  --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --front: 20vh; --back: 30vh; /* how high the two mountain ranges stand */
+  --bar: 58px; /* the height of the bar at the top, for where a link lands */
+}
+* { box-sizing: border-box; }
+html { background: var(--night); scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 18px); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 16px 26vh;
+  color: var(--ink);
+  font: 17px/1.65 system-ui, "Segoe UI", sans-serif;
+  /* front range, back range with snow, stars, sky; the mountains stay at the bottom of the window */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23080c15' d='M0 300V230L120 170 210 215 320 150 430 220 540 180 660 235 760 160 870 225 980 175 1090 220 1200 165V300Z'/%3E%3C/svg%3E") bottom / 100% var(--front) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath fill='%23162238' d='M0 300V200L80 150 150 185 250 90 330 160 420 70 500 150 590 110 690 190 790 60 880 150 960 100 1050 170 1130 120 1200 160V300Z'/%3E%3Cpath fill='%23dfe6f1' fill-opacity='.5' d='M250 90l-22 27 14-5 10 9 9-8 13 8zM420 70l-20 28 12-6 9 10 10-9 11 7zM790 60l-22 30 13-6 10 10 9-9 13 8z'/%3E%3C/svg%3E") bottom / 100% var(--back) no-repeat,
+    radial-gradient(1px 1px at 30px 40px, #fffa, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 130px 95px, #fff7, transparent) 0 0 / 240px 240px,
+    radial-gradient(1.5px 1.5px at 205px 25px, #fffc, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 80px 170px, #fff6, transparent) 0 0 / 240px 240px,
+    radial-gradient(1px 1px at 185px 205px, #fff8, transparent) 0 0 / 240px 240px,
+    linear-gradient(var(--night), var(--deep) 40%, var(--dusk)) 0 0 / 100% 100%;
+  background-attachment: fixed;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--snow); outline-offset: 2px; }
+a { color: var(--gold-light); }
+
+/* The northern lights: two soft bands that drift behind everything. Still for those who ask for no motion */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -20vh -10vw auto;
+  height: 70vh;
+  background: radial-gradient(60% 50% at 30% 40%, rgba(63, 214, 164, 0.16), transparent 70%), radial-gradient(50% 45% at 72% 30%, rgba(98, 130, 232, 0.16), transparent 70%);
+  filter: blur(30px);
+  animation: drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+body::after { inset: -10vh -10vw auto; background: radial-gradient(45% 40% at 55% 45%, rgba(170, 110, 220, 0.1), transparent 70%); animation-duration: 38s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translate3d(-6vw, 0, 0) skewX(-8deg); } to { transform: translate3d(6vw, 3vh, 0) skewX(8deg); } }
+
+/* The top of a page: the emblem, the name, a line under it */
+header { text-align: center; padding-top: 6vh; margin-bottom: 28px; }
+header svg { width: 108px; height: 108px; filter: drop-shadow(0 0 18px rgba(217, 180, 106, 0.35)); }
+h1 {
+  margin: 10px 0 0;
+  color: var(--snow);
+  font: 400 44px/1.15 var(--serif);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+header p { margin: 4px 0 0; color: var(--gold); letter-spacing: 0.12em; font-size: 15px; }
+
+.card {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 38px 44px 30px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+/* a gold line along the top that fades at both ends */
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; border-radius: 10px 10px 0 0; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold-light) 50%, var(--gold) 82%, transparent); }
+
+label { display: block; margin-bottom: 6px; color: var(--faded); }
+#gate div { display: flex; gap: 10px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--night);
+  color: var(--snow);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  font: inherit;
+}
+input:focus { border-color: var(--gold); }
+button, .button {
+  padding: 10px 24px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  color: #1b1406;
+  border: 1px solid #f6e6b8;
+  border-radius: 3px;
+  box-shadow: 0 0 14px rgba(217, 180, 106, 0.3);
+  font: 600 17px system-ui, "Segoe UI", sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .button:hover { filter: brightness(1.1); }
+.button.quiet { background: none; color: var(--gold-light); border-color: var(--gold-deep); box-shadow: none; }
+.button.quiet:hover { background: rgba(217, 180, 106, 0.12); }
+#said { min-height: 1.6em; margin: 10px 0 0; color: var(--faded); }
+
+p { margin: 0 0 18px; }
+h2 {
+  margin: 38px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--gold);
+  font: 400 23px/1.3 var(--serif);
+  letter-spacing: 0.04em;
+}
+h2::before { content: "\25C6"; margin-right: 10px; font-size: 14px; vertical-align: 3px; }
+.button { display: block; width: fit-content; margin: 12px 0 6px; }
+
+/* a numbered step: the number in a gold diamond, as the launcher marks its steps */
+.step { position: relative; padding-left: 50px; }
+.step::before {
+  content: attr(data-number);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  color: #1b1406;
+  font: 600 15px/34px var(--serif);
+  text-align: center;
+}
+
+ul { margin: 0 0 18px; padding: 0; list-style: none; }
+li { position: relative; margin-bottom: 8px; padding-left: 24px; }
+li::before { content: "\25C7"; position: absolute; left: 0; color: var(--gold); }
+kbd {
+  display: inline-block;
+  padding: 0 7px;
+  background: var(--raised);
+  border: 1px solid var(--edge);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  color: var(--snow);
+  font: 600 14px/1.6 system-ui, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+
+/* ---- The front page ---- */
+
+/* The bar that stays at the top: the name, the parts of the page, the way in. The part being read is gold */
+#bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  min-height: var(--bar);
+  margin: 0 -16px;
+  padding: 8px max(16px, calc(50vw - 560px));
+  background: rgba(6, 9, 15, 0.88);
+  border-bottom: 1px solid var(--edge);
+  backdrop-filter: blur(10px);
+}
+#bar .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--snow); font: 400 18px var(--serif); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+#bar .brand::before { content: ""; width: 16px; height: 16px; background: linear-gradient(var(--gold-light), var(--gold-deep)); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+#bar .parts { display: flex; gap: 4px 18px; font-size: 16px; overflow-x: auto; scrollbar-width: none; }
+#bar .parts::-webkit-scrollbar { display: none; }
+#bar .parts a { padding: 6px 0; color: var(--ink); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+#bar .parts a:hover { color: var(--gold-light); }
+#bar .parts a.here { color: var(--gold-light); border-color: var(--gold); }
+#bar .button { margin: 0; padding: 6px 18px; font-size: 16px; white-space: nowrap; }
+
+/* The first screen */
+header.hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(92vh - var(--bar)); padding: 4vh 0 2vh; margin-bottom: 0; }
+header.hero svg { width: 132px; height: 132px; animation: glow 5s ease-in-out infinite alternate; }
+@keyframes glow { from { filter: drop-shadow(0 0 12px rgba(217, 180, 106, 0.25)); } to { filter: drop-shadow(0 0 30px rgba(217, 180, 106, 0.55)); } }
+header.hero h1 { font-size: clamp(38px, 8vw, 84px); letter-spacing: 0.24em; margin-right: -0.24em; }
+header.hero .lead { max-width: 620px; margin: 22px auto 26px; color: var(--snow); font-size: clamp(18px, 2.4vw, 22px); line-height: 1.5; letter-spacing: 0; }
+header.hero .year { margin-top: 10px; font: italic 400 18px var(--serif); letter-spacing: 0.06em; }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ways .button { margin: 0; }
+/* the numbers under it */
+.numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 44px; margin: 44px 0 0; padding: 0; }
+.numbers div { text-align: center; }
+.numbers dt { color: var(--gold-light); font: 400 40px/1.1 var(--serif); }
+.numbers dd { margin: 2px 0 0; color: var(--faded); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.down { margin-top: 5vh; color: var(--faded); font-size: 26px; text-decoration: none; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+.card + .card { margin-top: 34px; }
+.card strong { color: var(--snow); font-weight: 600; }
+.card > h2 { display: flex; align-items: center; gap: 14px; margin-top: 0; font-size: 30px; }
+.card > h2::before { content: none; }
+.card > .kicker { margin: 0 0 6px; color: var(--gold-deep); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+h2 svg { flex: none; width: 44px; height: 44px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; }
+h3 { margin: 28px 0 12px; color: var(--snow); font: 400 20px/1.3 var(--serif); }
+h4 { margin: 0 0 6px; color: var(--gold-light); font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 0 0 26px; }
+.grid.four { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* each thing in a grid is a small raised tile that lifts under the pointer */
+.grid > div { padding: 18px 20px; background: rgba(17, 26, 42, 0.6); border: 1px solid var(--edge); border-radius: 8px; transition: transform 0.2s, border-color 0.2s, background 0.2s; }
+.grid > div:hover { transform: translateY(-3px); border-color: var(--gold-deep); background: rgba(17, 26, 42, 0.95); }
+.grid h3 { margin: 0 0 6px; }
+.grid p, .grid ul { margin: 0; }
+.grid.four li { margin-bottom: 2px; }
+#gate { max-width: 460px; }
+#content:focus { outline: none; }
+
+/* The story: years down a gold line */
+.years { position: relative; margin: 26px 0 30px; padding: 0 0 0 34px; }
+.years::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--gold), var(--edge)); }
+.years li { margin-bottom: 22px; padding-left: 0; }
+.years li::before { content: ""; left: -33px; top: 5px; width: 18px; height: 18px; background: var(--deep); border: 2px solid var(--gold); transform: rotate(45deg); }
+.years li.now::before { background: var(--gold); box-shadow: 0 0 16px var(--gold); }
+.years b { display: block; color: var(--gold-light); font: 400 22px/1.2 var(--serif); letter-spacing: 0.08em; }
+.years span { display: block; }
+blockquote { margin: 0 0 26px; padding: 14px 24px; border-left: 3px solid var(--gold); background: rgba(217, 180, 106, 0.06); color: var(--snow); font: italic 19px/1.6 var(--serif); }
+blockquote p { margin: 0 0 4px; }
+blockquote footer { margin-top: 8px; color: var(--faded); font: 14px system-ui, "Segoe UI", sans-serif; }
+details.more { margin: 8px 0 0; border: 1px solid var(--edge); border-radius: 8px; background: rgba(17, 26, 42, 0.5); }
+details.more summary { padding: 14px 20px; color: var(--gold-light); font: 400 19px var(--serif); cursor: pointer; }
+details.more summary:hover { background: var(--raised); }
+details.more > div { padding: 6px 24px 10px; max-width: 760px; }
+details.more p { font: 18px/1.75 var(--serif); }
+.closing { margin: 26px 0 4px; color: var(--snow); font: italic 21px/1.5 var(--serif); text-align: center; }
+
+/* The nine holds, each with what the others want from it */
+.holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 0 0 12px; }
+.holds div { padding: 14px 16px; border: 1px solid var(--edge); border-left: 3px solid var(--gold); border-radius: 6px; background: rgba(17, 26, 42, 0.6); }
+.holds dt { color: var(--gold-light); font: 400 19px var(--serif); }
+.holds dd { margin: 2px 0 0; font-size: 15px; }
+
+/* Everything in one list: pick a kind, or type a word */
+#find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+#find input { flex: 1 1 220px; }
+#kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+#kinds button { padding: 5px 12px; background: none; color: var(--ink); border: 1px solid var(--edge); border-radius: 20px; box-shadow: none; font-size: 14px; font-weight: 400; }
+#kinds button:hover { border-color: var(--gold-deep); }
+#kinds button[aria-pressed="true"] { background: rgba(217, 180, 106, 0.14); border-color: var(--gold); color: var(--gold-light); }
+#all { columns: 2 320px; column-gap: 34px; margin: 0; }
+#all li { break-inside: avoid; margin-bottom: 10px; font-size: 16px; }
+#all li b { color: var(--snow); font-weight: 600; }
+#all li i { display: block; color: var(--gold-deep); font-style: normal; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+#found { color: var(--faded); margin: 0 0 12px; }
+
+footer.end { max-width: 1000px; margin: 40px auto 0; color: var(--faded); font-size: 15px; text-align: center; }
+footer.end a { margin: 0 10px; }
+
+/* With the page's code running, each card rises into place as it is reached. Without it they are simply there */
+.js .card.wait { opacity: 0; transform: translateY(22px); }
+.js .card { transition: opacity 0.7s ease, transform 0.7s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before, body::after, header.hero svg, .down { animation: none; }
+  .js .card.wait { opacity: 1; transform: none; }
+}
+@media (max-width: 1100px) {
+  #bar { flex-wrap: wrap; padding: 8px 16px; }
+  #bar .parts { order: 3; width: 100%; }
+  :root { --bar: 100px; }
+}
+@media (max-width: 520px) {
+  .card { padding: 26px 20px 20px; }
+  h1 { font-size: 32px; }
+  .numbers { gap: 12px 28px; }
+  .numbers dt { font-size: 30px; }
+  #bar .brand { font-size: 15px; }
+  :root { --front: 9vh; --back: 14vh; } /* lower, so the peaks stay under the numbers */
+}
+
+/* The guide's own: its contents in columns, numbered steps, and tables that scroll sideways on a phone */
+#contents ul { columns: 3 200px; }
+#contents li { break-inside: avoid; }
+ol { margin: 0 0 18px; padding-left: 24px; }
+ol li { padding-left: 6px; }
+ol li::before { content: none; }
+ol li::marker { color: var(--gold); }
+.wide { overflow-x: auto; margin: 0 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+th, td { padding: 7px 12px 7px 0; border-bottom: 1px solid var(--edge); text-align: left; vertical-align: top; }
+th { color: var(--gold-light); font-weight: 600; }
+td:first-child strong { white-space: nowrap; }
+</style>
+</head>
+<body>
+<nav id="bar" aria-label="Site">
+  <a class="brand" href="./">Fifth Era</a>
+  <div class="parts">
+    <a href="./#story">The story</a>
+    <a href="./#world">The server</a>
+    <a href="./#path">Your path</a>
+    <a href="./#danger">Danger</a>
+    <a href="./#daily">Daily life</a>
+    <a href="./#together">Together</a>
+    <a href="./#everything">Everything</a>
+    <a class="here" href="guide.html" aria-current="page">Guide</a>
+    <a href="mods.html">Mods</a>
+  </div>
+  <a class="button" href="./#join">How to join</a>
+</nav>
+<header>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22385C"/><stop offset="1" stop-color="#0A0F1A"/></linearGradient></defs><path d="M50,3 L97,50 L50,97 L3,50 Z" fill="url(#night)" stroke="#D9B46A" stroke-width="5"/><path fill="#EEE9DB" d="M21,66 L41,37 L49,48 L61,29 L79,66 Z"/><path fill="#8E9BB0" d="M61,29 L79,66 L57,66 L65,51 L56,43 Z"/><path fill="#D9B46A" d="M36,13 L38.4,20.6 L46,23 L38.4,25.4 L36,33 L33.6,25.4 L26,23 L33.6,20.6 Z"/></svg>
+  <h1>The guide</h1>
+  <p>How everything on the server works</p>
+</header>
+<main>
+<section class="card" id="contents">
+<p>How everything on the server works. New here? Read <strong>In one minute</strong>, <strong>Keys</strong> and <strong>Your first day</strong>, then play. Look the rest up when you need it.</p>
+<p><strong>What is in here</strong></p>
+<ul><li><a href="#in-one-minute">In one minute</a></li><li><a href="#keys">Keys</a></li><li><a href="#your-first-day">Your first day</a></li><li><a href="#your-character">Your character</a></li><li><a href="#skills-experience-and-perks">Skills, experience and perks</a></li><li><a href="#energy">Energy</a></li><li><a href="#staying-alive">Staying alive</a></li><li><a href="#illness">Illness</a></li><li><a href="#fighting">Fighting</a></li><li><a href="#weapons-and-armor">Weapons and armor</a></li><li><a href="#magic">Magic</a></li><li><a href="#gathering">Gathering</a></li><li><a href="#farming">Farming</a></li><li><a href="#making-things">Making things</a></li><li><a href="#food-and-keeping-it">Food and keeping it</a></li><li><a href="#what-each-hold-is-good-for">What each hold is good for</a></li><li><a href="#trade-and-money">Trade and money</a></li><li><a href="#notice-boards-and-quests">Notice boards and quests</a></li><li><a href="#other-people">Other people</a></li><li><a href="#getting-around">Getting around</a></li><li><a href="#horses-carts-and-pets">Horses, carts and pets</a></li><li><a href="#homes-locks-and-building">Homes, locks and building</a></li><li><a href="#fun-and-games">Fun and games</a></li><li><a href="#every-perk">Every perk</a></li></ul>
+</section>
+<section class="card" id="in-one-minute">
+<h2>In one minute</h2>
+<ul><li><strong>Everyone you meet is a player.</strong> There are no townsfolk, guards or shopkeepers. There is no main quest and no fast travel.</li><li><strong>You learn by doing.</strong> Work earns experience, experience earns perk points, and perk points buy perks.</li><li><strong>Energy is the only limit.</strong> Work uses it up, and it comes back by itself. There are no timers.</li><li><strong>Nobody is good at everything.</strong> You can hold only so many perks. Pick a few skills and trade for the rest.</li><li><strong>Look after yourself.</strong> Eat, drink, sleep, wash and stay warm. Your Energy then comes back much faster.</li></ul>
+</section>
+<section class="card" id="keys">
+<h2>Keys</h2>
+<p>You can change all of these under <kbd>Esc</kbd> &#62; <strong>Controls</strong>. A controller works too.</p>
+<div class="wide" tabindex="0"><table><tr><th>Key</th><th>What it does</th></tr><tr><td><kbd>E</kbd></td><td>Use what you look at: doors, stations, water, shrines, carts, pets</td></tr><tr><td><kbd>F</kbd></td><td>Everything else you can do with the player or thing you look at</td></tr><tr><td><kbd>Tab</kbd></td><td>Main menu: bag, magic, map, skills, quests, character, party, guild, friends</td></tr><tr><td><kbd>Esc</kbd></td><td>Settings, Unstuck, Report a bug, Quit</td></tr><tr><td><kbd>V</kbd></td><td>Talk. Hold <kbd>X</kbd> with it to change how far your voice carries</td></tr><tr><td><kbd>Enter</kbd></td><td>Text chat</td></tr><tr><td><kbd>G</kbd></td><td>My companions: orders for your pets and the creatures you conjure</td></tr><tr><td><kbd>B</kbd></td><td>Emotes. With a Construction Hammer in hand: building</td></tr><tr><td><kbd>Left mouse</kbd></td><td>Attack. Hold for a power attack</td></tr><tr><td><kbd>Right mouse</kbd></td><td>Block. With a torch: wave it</td></tr><tr><td><kbd>Left Alt</kbd></td><td>Tap to dodge, hold to walk slowly</td></tr><tr><td><kbd>Shift</kbd></td><td>Hold to sprint</td></tr><tr><td><kbd>Middle mouse</kbd></td><td>Hold to look around while your character keeps going</td></tr></table></div>
+<p><strong>Stuck?</strong> <kbd>Esc</kbd> &#62; <strong>Unstuck</strong> takes you to Whiterun's gate, once a day.</p>
+<p><strong>Found a bug?</strong> <kbd>Esc</kbd> &#62; <strong>Report a bug</strong>. Write what went wrong. A picture of your screen, where you are, who is near and the last lines of your game's logs go along.</p>
+<p><strong>Away?</strong> After 30 minutes without touching anything the game closes, so that the server has room. You are warned two minutes before.</p>
+</section>
+<section class="card" id="your-first-day">
+<h2>Your first day</h2>
+<ol><li><strong>Make your character</strong> and choose one of the nine holds to start in. You begin in plain clothes with no spells and a few perk points.</li><li><strong>Pick one or two skills</strong> your character is about and swear their Oaths under <kbd>Tab</kbd> &#62; <strong>Skills</strong>. Your starting points are enough for two Oaths.</li><li><strong>Find water and food.</strong> Wells and fountains give clean water. Pick crops, hunt, fish, or buy a meal from a player.</li><li><strong>Earn some coin.</strong> The town's notice board has paid jobs.</li><li><strong>Meet people.</strong> Names are hidden until someone introduces themselves: <kbd>F</kbd> on them.</li><li><strong>Before you log off:</strong> eat, drink, wash and sleep, so your Energy comes back quickly.</li></ol>
+</section>
+<section class="card" id="your-character">
+<h2>Your character</h2>
+<ul><li><strong>Five characters</strong> on one account, each with its own name, skills and belongings.</li><li><strong>Twenty races:</strong> Skyrim's ten, an elder race, two kinds of riekling, and seven more kinds of Khajiit. The tiger-like Kapo'tun can be orange or dark grey: that is &#34;Complexion&#34; in the character creator. Rieklings wear only clothes and armor made for rieklings.</li><li><strong>Your race gives a head start.</strong> The five or six skills that suit it begin with a point already earned.</li><li><strong>Your profile</strong> (age, occupation, looks, a short story) is under <kbd>Tab</kbd> &#62; <strong>Character</strong>. Others can read it with <kbd>F</kbd> once they know you.</li><li><strong>A new look later:</strong> a vanity changes your face, hair and body for a price. Race and name stay.</li></ul>
+</section>
+<section class="card" id="skills-experience-and-perks">
+<h2>Skills, experience and perks</h2>
+<div class="wide" tabindex="0"><table><tr><th>Fighting</th><th>Magic</th><th>Crafts</th><th>Field work</th></tr><tr><td>One-handed</td><td>Destruction</td><td>Smithing</td><td>Mining</td></tr><tr><td>Two-handed</td><td>Restoration</td><td>Tailoring</td><td>Woodcutting</td></tr><tr><td>Archery</td><td>Alteration</td><td>Cooking</td><td>Farming</td></tr><tr><td>Block</td><td>Conjuration</td><td>Alchemy</td><td>Herbalism</td></tr><tr><td>Heavy Armor</td><td>Illusion</td><td>Enchanting</td><td>Hunting</td></tr><tr><td>Light Armor</td><td></td><td>Brewing</td><td>Fishing</td></tr><tr><td>Sneak</td><td></td><td>Performance</td><td>Icecutting</td></tr></table></div>
+<p>Trainers and skill books teach nothing here. The only way to learn is to do it.</p>
+<h3>Experience</h3>
+<p>There are no levels. Each skill has a bar that fills with experience. <strong>Each time it fills, you earn a perk point in that skill.</strong> <kbd>Tab</kbd> &#62; <strong>Skills</strong> shows them all: click a perk to see what it needs and how far away it is.</p>
+<ul><li><strong>The more Energy something takes, the more it teaches.</strong> That is the same for every kind of work.</li><li><strong>Each point needs more than the last.</strong> The first ones come fast. Mastering a skill takes a long time.</li><li><strong>No daily limit, no waiting.</strong> When your Energy is gone, you stop learning until some comes back.</li><li><strong>Several skills at once</strong> share the same Energy, so each of them rises more slowly.</li></ul>
+<h3>Spending points</h3>
+<ul><li>Your <strong>starting points</strong> can go into any skill.</li><li>A point earned in a skill buys perks <strong>of that skill</strong>, or of the three body trees below.</li><li>Better perks open only once you have earned enough points in their skill. Spending points does not set that back.</li><li><strong>There is a most you can hold,</strong> far below all the perks there are.</li></ul>
+<h3>Oaths</h3>
+<p>Every skill has one. It costs more than a perk and does two things: it <strong>opens the skill's perks</strong>, and you <strong>learn that skill faster</strong>. Without the Oath you can still use the skill and earn points in it, but you can take none of its perks.</p>
+<h3>The body trees: Vitality, Endurance and Willpower</h3>
+<p>More Health, Stamina and Magicka, and slower hunger, thirst and tiredness. <strong>Points earned in any skill can be spent here</strong>, so a skill you never swore to still pays off. Points from skills you are not sworn to are used first.</p>
+<h3>Changing your mind: the pilgrimage</h3>
+<ol><li>Begin it at any hold's notice board.</li><li>Press <kbd>E</kbd> at the shrines of the Nine Divines, one in every hold, in any order.</li><li>Go back to a board and lay down what you learned.</li></ol>
+<p>Every perk point comes back to spend again, and you keep all you have earned. You can do this once a week.</p>
+</section>
+<section class="card" id="energy">
+<h2>Energy</h2>
+<p>One bar for all your work.</p>
+<ul><li><strong>It takes Energy:</strong> gathering, crafting, and whatever teaches you something in a fight, with a spell or with music.</li><li><strong>It costs nothing:</strong> eating, trading, travelling, building, planting, washing and repairing.</li><li><strong>Better things take more.</strong> Ebony takes more than iron, and a fine dish more than a simple one. They also teach you more.</li></ul>
+<p><strong>When it is empty</strong>, you cannot gather or craft. You still fight, cast and play music at full strength, but you learn nothing from it.</p>
+<p><strong>It comes back by itself</strong>, day and night, also while you are logged off. The better you look after yourself, the faster it comes back. Five things count:</p>
+<ol><li><strong>Fed</strong></li><li><strong>Not thirsty</strong></li><li><strong>Rested</strong></li><li><strong>Clean</strong></li><li><strong>Well</strong>: not ill, cold or hot</li></ol>
+</section>
+<section class="card" id="staying-alive">
+<h2>Staying alive</h2>
+<p>The bars at the left of your screen show your needs. They only fall while you play.</p>
+<div class="wide" tabindex="0"><table><tr><th>Need</th><th>How to fill it</th></tr><tr><td>Hunger</td><td>Eat. Better dishes fill more and hold it off longer</td></tr><tr><td>Thirst</td><td>Drink from your bag, or press <kbd>E</kbd> on water</td></tr><tr><td>Rest</td><td>Lie down in any bed or bedroll with <kbd>E</kbd>, whoever it belongs to</td></tr><tr><td>Clean</td><td>Wash (see below). It hardly falls indoors</td></tr></table></div>
+<p>A low need slows your Stamina. A very low one makes you slower and weaker. At nothing, it drains your Health until you go down.</p>
+<h3>Water</h3>
+<ul><li><strong>Wells, fountains and wishing wells</strong> are clean, in the towns other mods built too.</li><li><strong>Rivers and lakes</strong> can make you ill. Boil the water at a cooking pot first.</li><li><strong>Water:</strong> look down at a river or lake and press <kbd>E</kbd> to drink. That water can make you ill. Wells and the stone drinking fountains in towns are always clean.</li><li><strong>Water skins:</strong> make one at a tanning rack. <kbd>E</kbd> on any water fills all your empty ones. Boil dirty water at a cooking pot.</li></ul>
+<h3>Cold and heat</h3>
+<ul><li>Snow, wind, height, night and the north make it colder. The clock and the seasons follow the real ones, so winter is cold.</li><li><strong>Wet clothes</strong> make the cold much worse. Rain and swimming soak you.</li><li>A <strong>fire</strong> warms and dries you. Indoors is always comfortable. Warm clothes help.</li></ul>
+<h3>Dirt</h3>
+<p>Work and fighting make you dirty faster, and blood shows. Being filthy makes Health and Stamina come back slower and illness likelier.</p>
+<ul><li><strong>A well, a river or a swim</strong> gets you clean for now.</li><li><strong>A bath tub or a bathhouse</strong> keeps you clean far longer.</li><li><strong>Soap</strong> makes any wash last longer. Make it at a cooking pot. A tub is in the build menu.</li></ul>
+<h3>Drink, pipes and skooma</h3>
+<ul><li><strong>Alcohol</strong> gives a little Health and keeps the cold off for a while.</li><li><strong>Skooma</strong> gives a short rush, then a crash. Smoking it lasts longer than drinking it.</li><li>Too much of either in a short time makes you drunk or high.</li><li>With a longpipe you can smoke Elves Ear, or nirnroot, which lets you see in the dark for a while.</li></ul>
+</section>
+<section class="card" id="illness">
+<h2>Illness</h2>
+<p>You catch illnesses from animal bites, dirty water, spoiled food, bitter cold and other people. You can pass one on <strong>before you know you have it</strong>. Being tired or filthy makes it likelier.</p>
+<div class="wide" tabindex="0"><table><tr><th>Kind</th><th>Illnesses</th><th>What happens</th></tr><tr><td>Mild</td><td>Ataxia, Rattles, Rockjoint, Chest Cold, Food Poisoning</td><td>Passes by itself after a while, sooner in bed. A Cure Disease potion or any fresh soup cures it</td></tr><tr><td>Serious</td><td>Witbane, Bone Break Fever, Brain Rot, Stomach Flux</td><td>Does not pass by itself. A potion only holds it back</td></tr><tr><td>The worst</td><td>Wasting Plague</td><td>Keeps getting worse until it knocks you out, again and again</td></tr></table></div>
+<p>With a serious illness, ask the staff: <kbd>/gm</kbd> in the chat. After an illness you cannot catch the same one again for a while.</p>
+</section>
+<section class="card" id="fighting">
+<h2>Fighting</h2>
+<ul><li><strong>You face your crosshair.</strong></li><li><strong>Block</strong> with the right mouse button, also in the middle of a swing. Every blow you take on your guard costs you stamina, a power attack twice as much.</li><li><strong>Dodge</strong> with a tap of <kbd>Left Alt</kbd> while your weapon is out.</li><li><strong>First swing:</strong> the first light swing of a set does not slow you down; the ones after it do, and a power attack always does.</li><li><strong>Parry:</strong> press block just before a hit lands; a tap is enough. Everyone can, no skill or perk is needed. Face your attacker with a weapon, a shield or bare fists, not a spell in your left hand, and press once: hammering the button does not count. It costs no stamina. Sparks fly, it does no damage to you, and your attacker reels for a moment: strike back at once.</li><li><strong>Bash</strong> (attack while you block) to make a player who hides behind their guard stumble.</li><li><strong>Power attack:</strong> hold the left mouse button.</li></ul>
+<h3>Going down</h3>
+<p>At no Health you lie on the ground for a short while, longer with someone near. Another player can press <kbd>F</kbd> on you and kneel beside you: <strong>Help up</strong>, or better, <strong>Give a healing potion</strong>. If nobody does, you wake in the nearest hold, still hurt; on Solstheim, in Raven Rock. While you lie there, others can take things from you.</p>
+<h3>Wild animals</h3>
+<ul><li>Wolves hunt in packs along the roads. Bears and sabre cats hunt deer and goats. They growl when you come near and attack when you come nearer.</li><li><strong>Nights are worse:</strong> larger packs, and stronger wolves and bears.</li><li><strong>Fire keeps them off.</strong> Wave a torch and they run for a moment.</li><li>A wolf's bite can bleed. A bear can knock you down.</li><li><strong>Each hold has one named beast</strong>, much stronger than its kind. The board tells you where it roams. Your whole party is paid for the kill.</li></ul>
+<h3>Dungeons</h3>
+<p>Each dungeon has its own fixed difficulty, whoever you are. Every hold has an easy one near its capital and a very hard one. Loot fills again some time after it was taken, once nobody is there.</p>
+<p>Doors that once asked for a claw, a key or a quest stand open, so every room can be reached. Puzzles with pillars and levers are still there to be solved, and everyone with you sees them move. They shut again a day later, once nobody is there.</p>
+</section>
+<section class="card" id="weapons-and-armor">
+<h2>Weapons and armor</h2>
+<p>Gear comes in six tiers. Everyone can use the first. Each higher tier needs a perk in that weapon's or armor's own skill. You can carry better gear, but it comes off again if you put it on.</p>
+<div class="wide" tabindex="0"><table><tr><th>Tier</th><th>Weapons</th><th>Heavy armor</th><th>Light armor</th></tr><tr><td>1</td><td>Iron</td><td>Iron</td><td>Hide, leather</td></tr><tr><td>2</td><td>Steel, Imperial, Nordic, silver</td><td>Steel, Imperial, Nordic, scaled</td><td>Imperial, fur, chitin</td></tr><tr><td>3</td><td>Elven, Dwarven, Orcish</td><td>Dwarven, Orcish</td><td>Elven</td></tr><tr><td>4</td><td>Glass</td><td>Steel plate</td><td>Glass</td></tr><tr><td>5</td><td>Ebony, stalhrim</td><td>Ebony</td><td>Stalhrim</td></tr><tr><td>6</td><td>Daedric, dragonbone</td><td>Daedric</td><td>Dragonscale</td></tr></table></div>
+<p>Everything else is placed in the tier it is as strong as.</p>
+<h3>Wear</h3>
+<p>Gear wears down <strong>only when it is used</strong>, never with time.</p>
+<ul><li>Each blow you land wears your weapon. Each blow you take wears one piece of your armor, or what you blocked it with.</li><li><strong>Better gear lasts longer.</strong></li><li>Worn gear does less and less. Broken gear is nearly useless, but it is never gone.</li><li>Fights in an arena wear nothing.</li></ul>
+<h3>Repair</h3>
+<ul><li><strong>Weapons at a grindstone, armor at a workbench</strong>, with <kbd>E</kbd>.</li><li><strong>Repairing always costs less than making a new one.</strong></li><li>Anyone can mend a piece most of the way. Making it whole takes the smith's or tailor's perk for its tier.</li><li><kbd>Tab</kbd> &#62; <strong>Character</strong> &#62; <strong>Condition of my gear</strong> shows how everything is doing.</li></ul>
+</section>
+<section class="card" id="magic">
+<h2>Magic</h2>
+<p>You start with no spells. You learn one by <strong>staying in one place with its book</strong>. You can stop and go on later, and the book is used up at the end.</p>
+<ul><li><strong>Five ranks:</strong> Novice, Apprentice, Adept, Expert and Master. Anyone can learn Novice spells. The higher ones each need a perk of their school.</li><li><strong>The harder the spell, the longer the study.</strong></li><li>The school's perks also make those spells cheaper to cast.</li><li><strong>Conjuring</strong> works wherever you look: with nothing near enough in front of you the creature comes to your side.</li><li><strong>Many spells need a long hold:</strong> keep the button down until the hand is fully charged.</li><li><strong>Scrolls</strong> work for anyone.</li><li><strong>Spells work between players:</strong> harm, healing, blessings and summoned creatures.</li><li><strong>Telekinesis</strong> lifts things off the ground and throws them.</li></ul>
+</section>
+<section class="card" id="gathering">
+<h2>Gathering</h2>
+<p>Each step to better things needs its own perk.</p>
+<div class="wide" tabindex="0"><table><tr><th>Skill</th><th>For everyone</th><th>Then</th><th>Later</th><th>At the top</th></tr><tr><td><strong>Mining</strong> (six tiers)</td><td>Iron, tin, copper, clay, stone</td><td>Corundum, silver, then orichalcum</td><td>Moonstone, gold, gems, then malachite, quicksilver</td><td>Ebony, stalhrim, diamonds</td></tr><tr><td><strong>Woodcutting</strong></td><td>Firewood</td><td>Pine</td><td>Aspen</td><td>Juniper</td></tr><tr><td><strong>Farming</strong></td><td>The simplest crops</td><td>Potatoes, leeks, carrots, wheat</td><td>Tomatoes, onions, garlic, barley, corn</td><td>Gourds, pumpkins, rice, melons</td></tr><tr><td><strong>Herbalism</strong> (six tiers)</td><td>Common plants</td><td>Nightshade, blisterwort, then deathbell, imp stool</td><td>Namira's rot, then mandrake root</td><td>Crimson nirnroot and the like</td></tr><tr><td><strong>Hunting</strong></td><td>Deer, wolves, foxes, goats, small game</td><td>Bears, sabre cats, horkers, boars</td><td>Trolls, chaurus</td><td>Mammoths, dragons</td></tr><tr><td><strong>Icecutting</strong></td><td>Ice</td><td>Clear Ice</td><td>Blue Ice</td><td>Glacier Ice</td></tr></table></div>
+<p><strong>How each one works</strong></p>
+<ul><li><strong>Mining:</strong> strike a vein with a pickaxe. It gives a few ores, then fills again after a while. Pickaxes come in six tiers: iron, corundum, orichalcum, moonstone, malachite and ebony. Yours can dig ore up to one tier better than itself, so iron is enough for corundum. A better pickaxe gives more ore and lasts longer. Make it at a forge from its metal and some wood, and mend it at a grindstone.</li><li><strong>Woodcutting:</strong> chop at a wood block. The kind of wood depends on the hold.</li><li><strong>Farming:</strong> pick crops in the fields, or plant your own. The next chapter, <a href="#farming">Farming</a>, explains it step by step.</li><li><strong>Herbalism:</strong> pick wild plants and mushrooms. They come in six tiers, the same six Alchemy brews with, so a good herbalist and a good alchemist need each other.</li><li><strong>Hunting:</strong> press <kbd>E</kbd> on a kill to skin it, or carry a small animal off whole and skin it later.</li><li><strong>Icecutting:</strong> with a pickaxe in your bag, walk up to ice in the world (floes, icebergs, frozen lakes, the heap in Falkreath), look at it and press <kbd>E</kbd>: <strong>Cut Ice</strong>. Ice cutting stations work the same way. Plain and clear ice can be cut in every hold, blue ice only in the cold north, and glacier ice only in the Pale and Winterhold.</li><li><strong>Milk:</strong> press <kbd>F</kbd> on a cow and pick <strong>Milk the cow</strong>. Then give it some time.</li></ul>
+<h3>Fishing</h3>
+<ol><li>Carry a rod and bait. Fishing supplies sell the two simplest rods.</li><li>Look at water and press <kbd>E</kbd>: <strong>Cast Rod</strong>.</li><li>When a fish bites, press <kbd>E</kbd> again: <strong>Reel In</strong>.</li></ol>
+<p>At <strong>fishing supplies</strong> you catch several common fish at once. With <strong>the rod alone</strong> you catch one fish, but it can be rare, and once in a long while it is treasure. Each hold and each kind of water has its own fish, and each fish has a bait it likes.</p>
+<p>Rods come in six tiers: the plain Fishing Rod, Nordic, Argonian, Alik'ri, Dwarven and Ebony. Bait has six tiers too, with perks of its own. The fish have six tiers as well, and each needs a perk. You catch what your rod, your bait and your perks are all good for, and now and then something better.</p>
+<p><strong>Weight matters.</strong> Better fish are heavier, and better dishes take more fish. What is left over stays in your bag. The three heaviest fish of each day win a prize, and the notice board shows who is ahead.</p>
+</section>
+<section class="card" id="farming">
+<h2>Farming</h2>
+<p>You can pick what grows in the farm fields, or grow your own. Your own crops keep growing while you are away.</p>
+<h3>Growing your own, step by step</h3>
+<ol><li><strong>Find a place to plant.</strong> Many homes and farms have planters. You can also place a <strong>Garden Plot</strong> with the build menu. Outside a base, nail it down, or it is soon gone.</li><li><strong>Bring something to plant.</strong> There are no separate seeds: a cabbage grows cabbages, a potato grows potatoes. One is used up.</li><li><strong>Press <kbd>E</kbd> on the empty planter</strong> and choose what to plant. Planting waters it for the first time.</li><li><strong>Keep it watered.</strong> Press <kbd>E</kbd> and pick <strong>Water it</strong>, with a full water skin in your bag. Rain does it for you.</li><li><strong>Pick it when it is ripe,</strong> with <kbd>E</kbd>. It then grows again by itself, so you plant only once.</li></ol>
+<p>Press <kbd>E</kbd> on a growing plant at any time to see how long it still needs, or what is wrong with it.</p>
+<h3>What makes it grow</h3>
+<ul><li><strong>In its own season</strong> a plant grows fastest. The game's month is the month on your calendar.</li><li><strong>Outdoors in winter</strong> plants grow slowly, and while it snows they stop. Hardy plants do not mind either.</li><li><strong>Indoors there is no winter and no frost.</strong> There is no rain either, so you water everything yourself.</li><li><strong>Slow plants</strong> take longer: apples, leeks, gourds, juniper, snowberries, jazbay grapes, lavender and canis root.</li></ul>
+<h3>Water</h3>
+<ul><li>Thirsty plants need water more often: cabbages, tomatoes, gourds and moon sugar.</li><li>A dry plant stops growing. Left dry too long, it withers and is gone.</li><li>A <strong>ripe</strong> plant waits for you and does not wither.</li><li>Make a water skin at a tanning rack. River water is good enough for plants.</li></ul>
+<h3>What to grow</h3>
+<div class="wide" tabindex="0"><table><tr><th>Crop</th><th>Who can grow it</th><th>Grows best in</th><th>Good to know</th></tr><tr><td>Cabbage</td><td>Everyone</td><td>Fall</td><td>Hardy, thirsty</td></tr><tr><td>Red or green apples</td><td>Everyone</td><td>Fall</td><td>Hardy, slow</td></tr><tr><td>Ash yam</td><td>Everyone</td><td>Summer</td><td></td></tr><tr><td>Snowberries</td><td>Everyone</td><td>Winter</td><td>Hardy, slow</td></tr><tr><td>Juniper berries</td><td>Everyone</td><td>Fall</td><td>Hardy, slow</td></tr><tr><td>Jazbay grapes</td><td>Everyone</td><td>Summer</td><td>Slow</td></tr><tr><td>Mountain flowers</td><td>Everyone</td><td>Spring</td><td>Hardy</td></tr><tr><td>Wheat</td><td>Field Hand</td><td>Summer</td><td></td></tr><tr><td>Potatoes</td><td>Field Hand</td><td>Fall</td><td></td></tr><tr><td>Carrots</td><td>Field Hand</td><td>Fall</td><td>Hardy</td></tr><tr><td>Leeks</td><td>Field Hand</td><td>Fall</td><td>Hardy, slow</td></tr><tr><td>Garlic</td><td>Gardener</td><td>Fall</td><td>Hardy</td></tr><tr><td>Tomatoes</td><td>Gardener</td><td>Summer</td><td>Thirsty</td></tr><tr><td>Gourds</td><td>Master Farmer</td><td>Summer</td><td>Thirsty, slow. Only in the Rift</td></tr></table></div>
+<p>Field Hand, Gardener and Master Farmer are perks of Farming. These crops are examples: many more can be grown, and most herbs and mushrooms grow in a planter too. Mushrooms are not hardy, so grow them indoors in winter. The top crops, like gourds, grow only in the Rift.</p>
+<h3>Energy and experience</h3>
+<ul><li>Planting and watering cost no Energy. <strong>Picking does</strong>, and that is also what teaches you.</li><li>With no Energy left you can neither plant nor pick.</li></ul>
+<h3>Who may pick</h3>
+<p><strong>Anyone can pick a ripe plant</strong>, so put your garden behind a locked door or bring friends. Only the one who planted it can clear the planter.</p>
+<h3>The perks that help most</h3>
+<div class="wide" tabindex="0"><table><tr><th>Perk</th><th>What it does</th></tr><tr><td>Bountiful Harvest</td><td>More of everything you pick</td></tr><tr><td>Deep Watering</td><td>Your waterings last longer</td></tr><tr><td>Hardy Stock</td><td>Frost and winter do nothing to what you plant</td></tr><tr><td>Season Keeper</td><td>All you plant grows as in its own season, all year</td></tr></table></div>
+<p>You need the Oath of the Plough first, as in every skill. <strong>Whiterun</strong> gives more of every basic crop.</p>
+<h3>Good first steps</h3>
+<ul><li><strong>In winter,</strong> start with cabbages, snowberries or apples. They do not mind the cold.</li><li><strong>Water right after you pick.</strong> Most plants then ripen before they run dry, and wait for you as long as you like.</li><li><strong>Watch the slow and thirsty ones,</strong> such as gourds: they need a second watering on the way.</li><li><strong>Sell or cook the rest.</strong> Vegetables keep well in a chest, and far longer with ice.</li></ul>
+</section>
+<section class="card" id="making-things">
+<h2>Making things</h2>
+<div class="wide" tabindex="0"><table><tr><th>Craft</th><th>Where</th><th>What its perks open, from first to last</th></tr><tr><td><strong>Smithing</strong> (metal)</td><td>Forge</td><td>Steel · Elven, Dwarven, Orcish · Glass, scaled, plate · Ebony · Daedric, dragon</td></tr><tr><td><strong>Tailoring</strong> (leather, hide, cloth)</td><td>Tanning rack, forge</td><td>Leather, fur and cloth gear, tier by tier. Fine clothes such as velvet take a skilled tailor too; anyone may wear them</td></tr><tr><td><strong>Cooking</strong></td><td>Cooking pot, oven</td><td>Six tiers of dishes</td></tr><tr><td><strong>Enchanting</strong></td><td>Enchanting table</td><td>Lesser · common · greater · grand · black souls</td></tr><tr><td><strong>Alchemy</strong></td><td>Alchemy lab</td><td>Six tiers of ingredients, and of the potions they make</td></tr><tr><td><strong>Brewing</strong></td><td>Brewing barrel, or the vats of a brewery</td><td>More extras, more bottles, faster ageing, stronger drinks</td></tr><tr><td><strong>Performance</strong></td><td>Anywhere</td><td>Four songs</td></tr></table></div>
+<ul><li><strong>Smithing:</strong> nearly every weapon and piece of armor on the server can be made.</li><li><strong>Alchemy:</strong> mix ingredients that share an effect. You get a potion of the strongest one they share. The rarest ingredient in the mix decides how strong the potion is, and each tier needs its perk. Other perks now and then make a brew come out a tier better.</li><li><strong>Enchanting:</strong> you need a filled soul gem. Taking an enchanted item apart teaches you its enchantment for good. The tier you need goes by the item and by the soul.</li><li><strong>Performance:</strong> carry a lute, flute or drum, press <kbd>F</kbd> and pick <strong>Play a song</strong>. It helps everyone near, and for a while after they last heard it. Two songs work at once.</li></ul>
+<div class="wide" tabindex="0"><table><tr><th>Song</th><th>What it does for everyone who hears it</th></tr><tr><td>Song of the Long Road</td><td>Stamina comes back faster</td></tr><tr><td>Song of Swift Blades</td><td>Weapons swing faster</td></tr><tr><td>Song of the Shield Wall</td><td>Blows hurt less</td></tr><tr><td>Song of Sovngarde</td><td>Now and then a weapon hits much harder</td></tr></table></div>
+<h3>Brewing</h3>
+<p>Make your own mead, ale and wine, and run a tavern with them.</p>
+<ol><li><strong>Get a barrel.</strong> Place a Brewing Barrel at home with the build menu. Or use one of the big casks and vats in the breweries and meaderies, such as Honningbrew, Black-Briar or the brewhouse in Solitude: they hold several times as much.</li><li><strong>Claim it</strong> with a lock, like a chest (<kbd>F</kbd>). Left open, anyone may tap what you brewed.</li><li><strong>Press <kbd>E</kbd> on it</strong> and pick what to brew. Mead is made of honey, ale of wheat or barley, wine of grapes or snowberries. Add up to two extras, such as juniper or lavender: they decide what else the drink does.</li><li><strong>Let it age.</strong> It can be bottled after a day, and gets better every day for a week. It goes on while you are offline.</li><li><strong>Bottle it and give it a name.</strong> The bottle says what it is and how old.</li><li><strong>Drink it</strong> by picking it in your items. Mead gives Health and keeps the cold off, ale gives Stamina, wine gives Magicka. Older is stronger.</li></ol>
+<p><strong>Behind the bar:</strong> make a Tavern Keg, place it on your counter, claim it, fill it with bottles and set a price. Guests press <kbd>E</kbd> and buy a bottle, or have their own cup filled, even while you are away. Whoever tends the keg draws for nothing: fill a tankard, look at a guest, press <kbd>F</kbd> and <strong>Hand over a drink</strong>. The money waits in the keg for its owner.</p>
+</section>
+<section class="card" id="food-and-keeping-it">
+<h2>Food and keeping it</h2>
+<p>Better dishes fill you more and hold hunger off longer. Eating far too much slows you down and can hurt. At the top of the skill, one cook's <strong>Feast</strong> also feeds everyone around the table.</p>
+<p>Food in your bag spoils only while you play. Food in a chest or barrel spoils around the clock, also while you are away, but slowly.</p>
+<p>From the quickest to spoil to the slowest:</p>
+<ol><li>Raw meat, fish and milk</li><li>Cooked dishes</li><li>Bread</li><li>Fruit and vegetables</li><li>Cheese</li><li>Dried, smoked, salted and pickled food, which keeps for good</li></ol>
+<p><strong>Ice</strong> in a chest or barrel keeps the food in it fresh far longer. It melts one block at a time, and only while there is food to keep cold. Better ice lasts longer: Ice, Clear Ice, Blue Ice, Glacier Ice. The barrels that stand among the icebergs in Falkreath's ice cellar are always cold, without any ice put in.</p>
+<p><strong>Food as decor.</strong> Food you nail down does not spoil. To keep food as a decoration for good, pick it in your inventory and press <kbd>N</kbd>: <strong>Mark as decor</strong>. It looks the same and never spoils, but it can never be eaten or cooked with again, and there is no way back.</p>
+</section>
+<section class="card" id="what-each-hold-is-good-for">
+<h2>What each hold is good for</h2>
+<p>Some of the best goods come from one hold only, so people need each other.</p>
+<div class="wide" tabindex="0"><table><tr><th>Hold</th><th>Its own good</th></tr><tr><td>Eastmarch</td><td>Ebony</td></tr><tr><td>Falkreath</td><td>Aspen wood, and one more meat and pelt from every kill</td></tr><tr><td>Haafingar</td><td>One more fish with every catch, and Cooking learned faster</td></tr><tr><td>Hjaalmarch</td><td>The rarest herbs, and one more of every herb</td></tr><tr><td>The Pale</td><td>Quicksilver, glacier ice, and one more of every block of ice</td></tr><tr><td>The Reach</td><td>Juniper wood</td></tr><tr><td>The Rift</td><td>The top crops</td></tr><tr><td>Whiterun</td><td>One more of every basic good</td></tr><tr><td>Winterhold</td><td>Moonstone and malachite, glacier ice, and more gems for those with the Gem Finder perk</td></tr></table></div>
+</section>
+<section class="card" id="trade-and-money">
+<h2>Trade and money</h2>
+<ul><li><strong>Face to face:</strong> <kbd>F</kbd> on a player, <strong>Trade</strong>. Both put in their offer and lock it. After a short countdown it changes hands. If anything changes, both locks open again, so nobody can swap things at the last moment.</li><li><strong>Your own shop:</strong> place a market stand, barrel or chest with the build menu. Put your goods in it, set your prices, and collect the money later. It sells while you are offline.</li><li><strong>Wishing wells:</strong> throw in coins and they are shared among everyone else in the world.</li></ul>
+</section>
+<section class="card" id="notice-boards-and-quests">
+<h2>Notice boards and quests</h2>
+<p>Press <kbd>E</kbd> on a town's board. The jobs you see there are your own: nobody else can take them. <kbd>Tab</kbd> &#62; <strong>Quests</strong> shows what you have taken. You can have a few jobs and treasure hunts at once.</p>
+<div class="wide" tabindex="0"><table><tr><th>On the board</th><th>What it is</th></tr><tr><td><strong>Hunts</strong></td><td>Kill a number of a kind of creature</td></tr><tr><td><strong>Gathering</strong> and <strong>craft orders</strong></td><td>Bring what is asked, or make it</td></tr><tr><td><strong>Goods</strong> and <strong>rushes</strong></td><td>Carry a crate to another hold. A rush pays more if you are quick</td></tr><tr><td><strong>Bounties</strong></td><td>Clear part of a dungeon. The harder the dungeon, the better the pay</td></tr><tr><td><strong>Party contracts</strong></td><td>A hard dungeon for two or more. Everyone is paid, and better than for a bounty</td></tr><tr><td><strong>Treasure hunts</strong></td><td>Riddles lead from chest to chest. Do not wait too long: a hunt ends after some days. The notes are real things: you can sell or lose them</td></tr><tr><td><strong>Town projects</strong></td><td>The whole hold brings goods together. When it is finished, everyone is paid well for their part</td></tr><tr><td><strong>Maps</strong></td><td>The hold buys the maps you draw</td></tr><tr><td><strong>Deliveries</strong></td><td>Carry other players' letters and parcels for the postage</td></tr><tr><td><strong>Wanted</strong></td><td>Put a price on a player whose name you know. They learn how much, never who paid</td></tr><tr><td><strong>Notices</strong></td><td>Pin up your own note, or a job with a reward</td></tr></table></div>
+</section>
+<section class="card" id="other-people">
+<h2>Other people</h2>
+<h3>Names</h3>
+<p>Everyone is a stranger until they introduce themselves: <kbd>F</kbd> on a player. You can give a <strong>nickname</strong> instead of your real name (<kbd>Tab</kbd> &#62; <strong>Character</strong> &#62; <strong>My nicknames</strong>). Whoever you tell it to knows only that.</p>
+<h3>Talking</h3>
+<div class="wide" tabindex="0"><table><tr><th>Range</th><th>How far your voice and your chat reach</th></tr><tr><td>Whisper</td><td>Only someone right beside you</td></tr><tr><td>Normal</td><td>The people around you</td></tr><tr><td>Shout</td><td>Far across a town</td></tr></table></div>
+<p>In the chat: <kbd>/me waves</kbd> shows an action, <kbd>/ooc</kbd> speaks as yourself, <kbd>/roll</kbd> throws a die, <kbd>/gm</kbd> writes to the staff.</p>
+<h3>Emotes</h3>
+<p><kbd>B</kbd> opens a wheel of about a hundred, and you can choose your favorites. Moving ends one. Some need the thing in your bag, such as a lute. <kbd>F</kbd> on a player offers scenes for two, such as a hug. The other is always asked first.</p>
+<h3>Friends, parties and guilds</h3>
+<ul><li><strong>Friends:</strong> add someone from their profile.</li><li><strong>Party:</strong> for one outing. <kbd>F</kbd> on a player, <strong>Invite to my party</strong>. You cannot hurt each other, and you see each other's health.</li><li><strong>Guild:</strong> to last. Found one under <kbd>Tab</kbd> for a price. You make its ranks and say what each may do, and you can share doors and chests. Members can still hurt each other.</li><li><strong>Follow:</strong> <kbd>F</kbd> on a player, and your character walks after them while you talk.</li></ul>
+<h3>Letters and parcels</h3>
+<p>Use paper from your bag, with ink and a quill, to write a letter. You can sign it and seal it. A broken seal shows. Send it from a mailbox: it arrives after a while, or sooner if a player carries it. A parcel holds several kinds of items.</p>
+<h3>Journals</h3>
+<p>Make a blank journal at a tanning rack, pick it in your bag and give it a title. With ink and a quill in your bag you can write in it, page after page. It is saved as you write and opens where you left off. It is a real book: whoever holds it can read it, so you can give it away, leave it somewhere or lose it.</p>
+<h3>Cuffs and sneaking</h3>
+<p>With cuffs you can bind another player's hands (<kbd>F</kbd>). They cannot fight, cast or sprint until someone unbinds them. The Sneak skill can hide your name, let you listen from far off, and knock someone out from behind.</p>
+</section>
+<section class="card" id="getting-around">
+<h2>Getting around</h2>
+<ul><li><strong>There is no fast travel.</strong></li><li><strong>Travel carts</strong> stand at the holds: press <kbd>E</kbd> and pick a place. You have only a few rides a day.</li><li><strong>You have no map until you make or buy one.</strong> Make a blank one at a tanning rack from paper, an inkwell and leather strips. When you find a place, pick <strong>Mark on my map</strong> with a quill and an inkwell in your bag. Sell the map and what is on it goes with it.</li><li><strong>Several maps?</strong> <kbd>Tab</kbd> &#62; Character &#62; <strong>My maps</strong>: pick the one to work on. New places go on that one.</li><li><strong>A compass</strong> shows where you are on your map. Make one at a forge from a Dwarven and an iron ingot.</li><li><strong>Solstheim:</strong> a sign post leads there.</li><li><strong>Leave a memory:</strong> a small light with your words in it, for whoever passes by.</li></ul>
+</section>
+<section class="card" id="horses-carts-and-pets">
+<h2>Horses, carts and pets</h2>
+<ul><li><strong>Horses</strong> are bought once at a horse station and are yours for good. Call yours at any station, and give it a name there: everyone sees it when they look at the horse. Saddles and armor are sold there too. Anyone can ride any horse.</li><li><strong>Your own cart</strong> comes with a horse. The open one has four seats. The loaded one has a cargo chest, which is locked: you can cut keys for others.</li><li><strong>Cats, dogs and ravens</strong> are bought at a pet station. Give yours a name. They never fight and nobody can hurt them.</li><li><strong>Orders:</strong> <kbd>G</kbd> anywhere, or <kbd>E</kbd> on a pet or a creature you conjured, opens <strong>My companions</strong>: follow me, wait here, or go where you look, for one of them or all, and how near they keep. Those who follow come along through doors, and one that is stuck or left behind turns up behind you. Those told to wait stay there.</li><li><strong>Conjured creatures</strong> also take orders to fight: attack what you look at, stop, or attack nobody. They defend you by themselves, but go for a player only when you say so.</li><li><strong>Hold <kbd>E</kbd></strong> on your cat or dog to carry it, and press <kbd>E</kbd> to set it down. Small wild animals can be carried too.</li></ul>
+</section>
+<section class="card" id="homes-locks-and-building">
+<h2>Homes, locks and building</h2>
+<h3>Locks</h3>
+<p>Make a <strong>Lock</strong> at a forge. <kbd>F</kbd> on a chest or door claims it for you, if nobody has. You lock and unlock it, and cut named keys for friends. Nobody else gets in. <strong>Nails</strong>, also made at a forge, fix a thing in place so nobody can take it.</p>
+<h3>Building your own</h3>
+<ol><li>Make a <strong>Construction Hammer</strong> at a forge, hold it and press <kbd>B</kbd>.</li><li>Place a <strong>Base Hub</strong> in open land, away from towns. Your base is the land around it.</li><li>Put <strong>Firewood</strong> in the hub. It burns slowly, and a full hub lasts for days.</li><li>Build walls, floors, doors and roofs. Add friends in the hub's menu so they can build too.</li></ol>
+<p><strong>Without fuel</strong> the locks come off at once and the base slowly falls apart. <strong>Raids</strong> are possible: others can break a wall or door, with a lot of loud work.</p>
+<h3>Furniture</h3>
+<p>Place it with the build menu: hold a <strong>Construction Hammer</strong> and scroll through the pieces of each tab. It costs its materials as you place it, and you get them back when you pick it up with <kbd>F</kbd>. What you cannot look at, such as a table or a rug, you take down with the hammer. Outside a base, seats, beds and chests are soon gone unless you nail them down. Crafting stations, a bath tub, a doorbell and your own mailbox can stand in your home too.</p>
+</section>
+<section class="card" id="fun-and-games">
+<h2>Fun and games</h2>
+<h3>Arenas</h3>
+<p>There are arenas in Windhelm, Riften, Markarth, Whiterun, Ravengate and the Deadlands. Press <kbd>F</kbd> in one, or <kbd>E</kbd> on the gate of its ring, to start a fight, alone or with your party.</p>
+<ul><li>Beasts, fighters, waves, fights against the clock, boss waves, and duels between players.</li><li>Entry is free. <strong>You lose nothing</strong>, not even wear on your gear.</li><li>Your first wins of the day pay septims. Duels pay nothing.</li><li>The crowd can bet. Those who were right share what the others put in.</li></ul>
+<p><strong>Shalidor's Maze</strong> is for one party at a time. Open four tablets with magic, or with the staffs at the start, and beat the Dremora at the end.</p>
+<h3>The race track</h3>
+<p>People with names race their horses on a round track in a great hall, and you bet on them. Go through a door called <strong>To the race track</strong> and press <kbd>E</kbd> on the board: pick a rider and put down 1 to 500 septims, one bet each race. The first bet starts two minutes of betting; then they ride. Every horse is as likely to win. All bets go into one pot, and those who bet on the winner share it by what they put in. If nobody bet on the winner, the pot stays and is added to the next race's pot. An invisible wall keeps people, arrows and spells off the track. The board also shows who won most. Leave through the door, and you are back where you came from.</p>
+<h3>Tavern tables</h3>
+<p>Sit down at a gaming table with <kbd>E</kbd>. The first one there picks the game and the stake, and everyone presses <strong>Ready</strong>. You only play against other players.</p>
+<div class="wide" tabindex="0"><table><tr><th>Game</th><th>What it is</th></tr><tr><td>Mora's Guess</td><td>Dice. Foretell what all the dice on the table make together</td></tr><tr><td>Draugr Bones</td><td>Dice. Also known as Farkle: roll on for more, or keep what you have</td></tr><tr><td>Thane's Hand</td><td>Poker with dice</td></tr><tr><td>Longship</td><td>Dice. Also known as Yacht</td></tr><tr><td>Khajiit's Luck</td><td>Blackjack with dice</td></tr><tr><td>Twenty-One Septims</td><td>Blackjack with cards</td></tr><tr><td>Nocturnal's Deck</td><td>Cards. Also known as faro: bet on a rank to win or lose</td></tr><tr><td>Fields of Sovngarde</td><td>Cards, for two. The higher card takes the field</td></tr><tr><td>Septim Draw</td><td>A lottery. One ticket takes the whole pot</td></tr><tr><td>High King's Table</td><td>A board game for two: the king tries to reach a corner</td></tr></table></div>
+<p>The table explains the rules of each game.</p>
+</section>
+<section class="card" id="every-perk">
+<h2>Every perk</h2>
+<p>Each skill also has its Oath, which comes first. <kbd>Tab</kbd> &#62; <strong>Skills</strong> shows what each perk does and what it needs.</p>
+<h3>Fighting</h3>
+<div class="wide" tabindex="0"><table><tr><th>Skill</th><th>Its perks</th></tr><tr><td><strong>One-handed</strong></td><td>Armsman, Steel Arms, Fighting Stance, Bladesman, Hack and Slash, Bone Breaker, Dual Flurry, Savage Strike, Critical Charge, Dual Savagery, Paralyzing Strike</td></tr><tr><td><strong>Two-handed</strong></td><td>Barbarian, Steel Arms, Champion's Stance, Deep Wounds, Limbsplitter, Skullcrusher, Devastating Blow, Great Critical Charge, Sweep, Warmaster</td></tr><tr><td><strong>Archery</strong></td><td>Overdraw, Steel Arms, Critical Shot, Eagle Eye, Ranger, Quick Shot, Bullseye</td></tr><tr><td><strong>Block</strong></td><td>Shield Wall, Deflect Arrows, Power Bash, Elemental Protection, Deadly Bash, Block Runner</td></tr><tr><td><strong>Heavy Armor</strong></td><td>Juggernaut, Steel Armor, Well Fitted, Fists of Steel, Matching Set, Conditioning</td></tr><tr><td><strong>Light Armor</strong></td><td>Agile Defender, Imperial Armor, Custom Fit, Unhindered, Wind Walker, Matching Set, Deft Movement</td></tr><tr><td><strong>Sneak</strong></td><td>Faceless, Backstab, Hooded Stranger, Deadly Aim, Light Foot, Eavesdrop, Assassin's Blade, Knockout</td></tr></table></div>
+<h3>Magic</h3>
+<div class="wide" tabindex="0"><table><tr><th>Skill</th><th>Its perks</th></tr><tr><td><strong>Destruction</strong></td><td>Novice Destruction, Destruction Dual Casting, Apprentice Destruction, Augmented Flames, Augmented Frost, Augmented Shock, Rune Master, Adept Destruction, Expert Destruction, Master Destruction</td></tr><tr><td><strong>Restoration</strong></td><td>Novice Restoration, Restoration Dual Casting, Regeneration, Apprentice Restoration, Recovery, Respite, Adept Restoration, Expert Restoration, Avoid Death, Master Restoration, Cure Major Disease</td></tr><tr><td><strong>Alteration</strong></td><td>Novice Alteration, Alteration Dual Casting, Apprentice Alteration, Mage Armor, Magic Resistance, Adept Alteration, Stability, Expert Alteration, Master Alteration</td></tr><tr><td><strong>Conjuration</strong></td><td>Novice Conjuration, Conjuration Dual Casting, Apprentice Conjuration, Summoner, Atromancy, Adept Conjuration, Expert Conjuration, Master Conjuration</td></tr><tr><td><strong>Illusion</strong></td><td>Novice Illusion, Illusion Dual Casting, Apprentice Illusion, Adept Illusion, Expert Illusion, Master Illusion</td></tr></table></div>
+<h3>Crafts</h3>
+<div class="wide" tabindex="0"><table><tr><th>Skill</th><th>Its perks</th></tr><tr><td><strong>Smithing</strong></td><td>Steel Smithing, Dwarven Smithing, Orcish Smithing, Elven Smithing, Advanced Armors, Glass Smithing, Arcane Blacksmith, Ebony Smithing, Daedric Smithing, Dragon Smithing</td></tr><tr><td><strong>Tailoring</strong></td><td>Thrifty Cutter, Leatherworker, Quick Hands, Pattern Cutter, Furrier, Master Tailor</td></tr><tr><td><strong>Cooking</strong></td><td>Scavenger, Home Cook, Extra Portions, Hearty Cooking, Seasoned Cook, Thrifty, Tavern Cook, Court Cook, Master Chef, Feast</td></tr><tr><td><strong>Alchemy</strong></td><td>Alchemist, Standard Brews, Physician, Snakeblood, Benefactor, Naturalist, Poisoner, Purity, Field Alchemist, Concentrated Poison, Anatomist, Chymist, Catalyst</td></tr><tr><td><strong>Enchanting</strong></td><td>Enchanter, Lesser Souls, Soul Squeezer, Fire Enchanter, Frost Enchanter, Insightful Enchanter, Storm Enchanter, Corpus Enchanter, Extra Effect</td></tr><tr><td><strong>Brewing</strong></td><td>Forager's Cellar, Full Barrels, Warm Cellar, Spice Shelf, Strong Brew, Rare Infusions</td></tr><tr><td><strong>Performance</strong></td><td>Song of the Long Road, Song of Swift Blades, Carrying Voice, Song of the Shield Wall, Lingering Notes, Song of Sovngarde</td></tr></table></div>
+<h3>Field work</h3>
+<div class="wide" tabindex="0"><table><tr><th>Skill</th><th>Its perks</th></tr><tr><td><strong>Mining</strong></td><td>Prospector, Rich Veins, Ore Hound, Gem Finder, Vein Seeker, Deep Miner, Deep Veins, Master Miner</td></tr><tr><td><strong>Woodcutting</strong></td><td>Lumberjack, Pine Cutter, Pine Splitter, Aspen Cutter, Woodsman's Eye, Aspen Splitter, Juniper Cutter, Heartwood, Juniper Splitter</td></tr><tr><td><strong>Farming</strong></td><td>Bountiful Harvest, Field Hand, Deep Watering, Gardener, Hardy Stock, Master Farmer, Season Keeper</td></tr><tr><td><strong>Herbalism</strong></td><td>Herb Gatherer, Green Hands, Forager, Rare Find, Herbalist, Quick Regrowth, Wildcrafter, Mushroom Lore, Master Herbalist</td></tr><tr><td><strong>Hunting</strong></td><td>Skinner, Trapper, Butcher, Big Game Hunter, Clean Skinner, Master Hunter, Trophy Hunter</td></tr><tr><td><strong>Fishing</strong></td><td>Bait Finder, Nordic Rods, River Fisher, Bountiful Catch, Bait Cutter, Argonian Rods, Lake Fisher, Lucky Angler, Rare Lure, Fly Maker, Alik'ri Rods, Cold Water Fisher, Bait Wise, Lure Maker, Dwarven Rods, Deep Water Fisher, Treasure Hook, Master of Lures, Ebony Rods, Legend of the Waters</td></tr><tr><td><strong>Icecutting</strong></td><td>Clean Cuts, Clear Ice, Quick Hands, Blue Ice, Flawless Ice, Glacier Ice</td></tr></table></div>
+<h3>Body</h3>
+<div class="wide" tabindex="0"><table><tr><th>Skill</th><th>Its perks</th></tr><tr><td><strong>Vitality</strong></td><td>Hardy, Quick Mending, Iron Stomach, Deep Belly</td></tr><tr><td><strong>Endurance</strong></td><td>Tireless, Second Wind, Dry Road, Deep Canteen</td></tr><tr><td><strong>Willpower</strong></td><td>Deep Well, Focused Mind, Night Owl, Sound Sleeper</td></tr></table></div>
+</section>
+</main>
+<footer class="end">
+  <a href="#contents">Back to the contents</a> <a href="mods.html">Every mod on the server</a> <a href="./#join">How to join</a>
+</footer>
+</body>
+</html>
